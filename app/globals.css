@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #C87D87;
+    --color-primary-dark: #A85D67;
+    --color-primary-light: #DF9DA6;
+    --color-blush: #F0C4CB;
+    --color-blush-soft: #F9EBEE;
+    --color-champagne: #FBEAD6;
+    --color-champagne-light: #FDF5ED;
+    --color-thyme: #6B7556;
+    --color-thyme-light: #828D6B;
+    --color-bisque: #E5BCA9;
+    --color-charcoal: #1C1917;
+    --color-cream: #FAF7F2;
+    --color-cream-card: #FFFFFF;
+    --color-border: #EFE8E1;
+    --color-gold: #BA8E42;
+    --color-gold-dark: #9E7730;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: var(--color-charcoal);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  .font-script {
+    font-family: 'Alex Brush', cursive;
+  }
+}
+
+/* Custom scrollbars for a boutique aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5BCA9;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BA8E42;
+}
+
+/* Subtle image hover zoom */
+.img-zoom {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.05);
+}
+
+/* Glassmorphism header */
+.glass-header {
+  background: rgba(62, 63, 53, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Horizontal scroll hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
