@@ -586,10 +586,11 @@ export async function getHomepageConfig(): Promise<HomepageConfig> {
       sections: { ...INITIAL_HOMEPAGE_CONFIG.sections, ...(remote.sections || {}) },
       finalCta: { ...INITIAL_HOMEPAGE_CONFIG.finalCta, ...(remote.finalCta || {}) },
       announcement: { ...INITIAL_HOMEPAGE_CONFIG.announcement, ...(remote.announcement || {}) },
+      offer: { ...INITIAL_HOMEPAGE_CONFIG.offer, ...(remote.offer || {}) },
     };
   }
   const db = readLocalDb();
-  return db.homepage;
+  return { ...INITIAL_HOMEPAGE_CONFIG, ...db.homepage, offer: { ...INITIAL_HOMEPAGE_CONFIG.offer, ...(db.homepage.offer || {}) } };
 }
 
 export async function updateHomepageConfig(

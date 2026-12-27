@@ -364,6 +364,15 @@ export const INITIAL_HOMEPAGE_CONFIG: HomepageConfig = {
     enabled: true,
     text: 'Delivery across Bangladesh | Order directly on WhatsApp',
   },
+  offer: {
+    enabled: true,
+    title: 'VARNOX Discovery Kit',
+    text: 'Four scents in one kit. 4 x 3.5ml roll-on bottles, cash on delivery.',
+    image: '/uploads/vernox-1791232347019-0002z.jpg',
+    buttonText: 'Shop the kit',
+    buttonLink: '/product/varnox-discovery-kit',
+    price: '৳399',
+  },
 };
 
 export const INITIAL_SETTINGS: StoreSettings = {

@@ -60,9 +60,9 @@ export default function ProductCard({
             {product.name}
           </h3>
         </Link>
-        {product.size && (
-          <p className="mt-1 text-sm text-[#6F675C]">{product.size}</p>
-        )}
+        <p className="mt-1 text-sm text-[#6F675C]">
+          {[product.category, product.size].filter(Boolean).join(' · ')}
+        </p>
         <p className="mt-3 flex items-baseline gap-2">
           <span className="text-xl font-semibold tabular-nums text-[#171412]">
             {formatBDT(product.price)}

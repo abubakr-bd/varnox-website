@@ -103,6 +103,15 @@ export interface HomepageConfig {
     enabled: boolean;
     text: string;
   };
+  offer: {
+    enabled: boolean;
+    title: string;
+    text: string;
+    image: string;
+    buttonText: string;
+    buttonLink: string;
+    price?: string;
+  };
 }
 
 export interface WhatsAppLead {
