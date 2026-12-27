@@ -1,22 +1,8 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Sparkles,
-  ShieldCheck,
-  Truck,
-  Heart,
-  Share2,
-  Clock,
-  Wind,
-  CheckCircle2,
-  MessageCircle,
-  Star,
-  ChevronRight,
-  Layers,
-} from 'lucide-react';
+import { ChevronRight, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
@@ -27,7 +13,6 @@ import {
   getReviews,
   getSettings,
 } from '@/lib/data/store';
-import { formatBDT } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -42,12 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: 'Fragrance Not Found | VARNOX',
+      title: 'Product not found | VARNOX',
     };
   }
 
   return {
-    title: `${product.name} | VARNOX Dhaka`,
+    title: `${product.name} | VARNOX`,
     description: product.shortDescription || product.description?.slice(0, 160),
     openGraph: {
       title: `${product.name} - ৳${product.price} | VARNOX`,
@@ -131,26 +116,19 @@ export default async function ProductDetailPage({ params }: Props) {
 
 
 
-      <main className="flex-1 bg-[#FAF7F2] py-4 sm:py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 bg-[#FAF6EF] py-5 sm:py-10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs text-[#8A8580] mb-6 overflow-x-auto no-scrollbar">
-            <Link href="/" className="hover:text-[#1C1917] transition-colors shrink-0">
+          <nav className="flex items-center gap-2 text-sm text-[#6F675C] mb-6 overflow-x-auto no-scrollbar">
+            <Link href="/" className="hover:text-[#171412] transition-colors shrink-0">
               Home
             </Link>
             <ChevronRight className="w-3 h-3 shrink-0" />
-            <Link href="/shop" className="hover:text-[#1C1917] transition-colors shrink-0">
+            <Link href="/shop" className="hover:text-[#171412] transition-colors shrink-0">
               Shop
             </Link>
             <ChevronRight className="w-3 h-3 shrink-0" />
-            <Link
-              href={`/shop?category=${encodeURIComponent(product.category)}`}
-              className="hover:text-[#1C1917] transition-colors shrink-0"
-            >
-              {product.category}
-            </Link>
-            <ChevronRight className="w-3 h-3 shrink-0" />
-            <span className="text-[#1C1917] font-medium truncate shrink-0 max-w-[200px]">
+            <span className="text-[#171412] font-medium truncate shrink-0 max-w-[200px]">
               {product.name}
             </span>
           </nav>
@@ -161,58 +139,58 @@ export default async function ProductDetailPage({ params }: Props) {
             settings={settings}
           />
 
-          {/* Ordering Process */}
-          <section className="mt-12 bg-white rounded-2xl border border-[#EFE8E1] p-5 sm:p-6">
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-[#1C1917]">How to order</h3>
-            <ol className="mt-3 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs sm:text-sm text-[#44403C]">
-              <li><strong className="text-[#BA8E42]">1.</strong> Tap Buy Now or WhatsApp Order</li>
-              <li><strong className="text-[#BA8E42]">2.</strong> Confirm name, address and quantity on WhatsApp</li>
-              <li><strong className="text-[#BA8E42]">3.</strong> We confirm your order and delivery</li>
-              <li><strong className="text-[#BA8E42]">4.</strong> Pay cash on delivery</li>
+          {/* How to order */}
+          <section className="mt-14 border-t border-[#E3D7C3] pt-8">
+            <h2 className="font-serif text-2xl font-medium text-[#171412]">How to order</h2>
+            <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-6 text-[15px] text-[#44403C]">
+              <li className="border-t-2 border-[#BA8E42] pt-3">
+                <strong className="block text-[#171412]">Step 1 — Message on WhatsApp</strong>
+                Tap Order on WhatsApp. The message is already written for you.
+              </li>
+              <li className="border-t-2 border-[#BA8E42] pt-3">
+                <strong className="block text-[#171412]">Step 2 — Confirm your details</strong>
+                Send your name, address and phone number. We confirm the order.
+              </li>
+              <li className="border-t-2 border-[#BA8E42] pt-3">
+                <strong className="block text-[#171412]">Step 3 — Pay on delivery</strong>
+                Cash on delivery, anywhere in Bangladesh.
+              </li>
             </ol>
-            <p className="text-[11px] text-[#8A8580] mt-3">
-              Delivery across Bangladesh. Questions about a scent? Message us on WhatsApp before ordering.
-            </p>
           </section>
 
           {/* Customer Reviews Section */}
           {productReviews.length > 0 && (
-            <section className="mt-16 pt-12 border-t border-[#EFE8E1]">
+            <section className="mt-16 pt-12 border-t border-[#E3D7C3]">
               <div className="text-center sm:text-left mb-8">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C87D87]">
-                  Customer Reviews
-                </span>
-                <h3 className="font-serif text-2xl font-medium text-[#1C1917] mt-1">
-                  Customer Experiences
-                </h3>
+                <h2 className="font-serif text-2xl font-medium text-[#171412]">What customers say</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {productReviews.slice(0, 3).map((rev) => (
                   <div
                     key={rev.id}
-                    className="bg-white p-5 rounded-2xl border border-[#EFE8E1] flex flex-col justify-between"
+                    className="bg-white p-5 rounded-2xl border border-[#E3D7C3] flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center gap-1 text-[#C87D87] mb-2.5">
+                      <div className="flex items-center gap-1 text-[#BA8E42] mb-2.5">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
                             className={`w-3.5 h-3.5 ${
                               i < rev.rating
-                                ? 'fill-[#C87D87] text-[#C87D87]'
-                                : 'text-[#E5BCA9]'
+                                ? 'fill-[#BA8E42] text-[#BA8E42]'
+                                : 'text-[#E3D7C3]'
                             }`}
                           />
                         ))}
                       </div>
-                      <p className="text-xs sm:text-sm text-[#1C1917] italic leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#171412] leading-relaxed">
                         “{rev.review}”
                       </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#EFE8E1] flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#1C1917]">{rev.name}</span>
-                      <span className="text-[11px] text-[#8A8580]">{rev.date}</span>
+                    <div className="mt-4 pt-3 border-t border-[#E3D7C3] flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#171412]">{rev.name}</span>
+                      <span className="text-[11px] text-[#6F675C]">{rev.date}</span>
                     </div>
                   </div>
                 ))}
@@ -222,21 +200,16 @@ export default async function ProductDetailPage({ params }: Props) {
 
           {/* Related Fragrances */}
           {relatedProducts.length > 0 && (
-            <section className="mt-16 pt-12 border-t border-[#EFE8E1]">
+            <section className="mt-16 pt-12 border-t border-[#E3D7C3]">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B7556]">
-                    Complementary Olfactory Profiles
-                  </span>
-                  <h3 className="font-serif text-2xl font-medium text-[#1C1917] mt-1">
-                    You May Also Like
-                  </h3>
+                  <h2 className="font-serif text-2xl font-medium text-[#171412]">More products</h2>
                 </div>
                 <Link
                   href="/shop"
-                  className="text-xs font-semibold text-[#C87D87] hover:underline"
+                  className="text-sm font-medium underline decoration-[#BA8E42] decoration-2 underline-offset-4"
                 >
-                  View All →
+                  View all
                 </Link>
               </div>
 

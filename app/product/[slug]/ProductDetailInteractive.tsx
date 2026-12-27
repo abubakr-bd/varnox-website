@@ -2,20 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import {
-  MessageCircle,
-  Sparkles,
-  Clock,
-  Wind,
-  ShieldCheck,
-  Truck,
-  RotateCcw,
-  Share2,
-  Check,
-  Plus,
-  Minus,
-  ShoppingBag,
-} from 'lucide-react';
+import { MessageCircle, Check, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/lib/cart/cart-context';
 import { Product, StoreSettings } from '@/lib/types';
 import {
@@ -31,120 +18,71 @@ interface Props {
 }
 
 export default function ProductDetailInteractive({ product, settings }: Props) {
-  const images = product.images && product.images.length > 0
-    ? product.images
-    : [product.thumbnail || 'https://placehold.co/800x800'];
+  const images =
+    product.images && product.images.length > 0
+      ? product.images
+      : [product.thumbnail || 'https://placehold.co/800x800'];
 
   const { addToCart } = useCart();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(product.size || '50ml');
   const [quantity, setQuantity] = useState(1);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [btnClicked, setBtnClicked] = useState(false);
+  const [added, setAdded] = useState(false);
 
-  const hasDiscount = product.compareAtPrice && product.compareAtPrice > product.price;
-  const discountPercent = hasDiscount
-    ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
-    : product.discount || null;
+  const hasDiscount =
+    product.compareAtPrice && product.compareAtPrice > product.price;
 
-  // Available size options (if size contains comma or options, or fallback to product.size)
-  const sizeOptions = product.size
-    ? [product.size]
-    : ['50ml Extrait'];
+  const orderUrl = buildWhatsAppOrderUrl({
+    productName: product.name,
+    price: product.price * quantity,
+    size: product.size,
+    quantity,
+    sku: product.sku,
+    whatsappNumber: settings.whatsappNumber,
+  });
 
-  const handleWhatsAppOrder = () => {
-    setBtnClicked(true);
-    setTimeout(() => setBtnClicked(false), 2000);
-
-    trackWhatsAppClick({
-      productId: product.id,
-      productName: product.name,
-      price: product.price * quantity,
-      size: selectedSize,
-      quantity,
-      source: 'product_details_primary',
-    });
-
-    const url = buildWhatsAppOrderUrl({
-      productName: product.name,
-      price: product.price * quantity,
-      size: selectedSize,
-      quantity,
-      sku: product.sku,
-      whatsappNumber: settings.whatsappNumber,
-    });
-
-    window.open(url, '_blank', 'noopener,noreferrer');
+  const handleAddToBag = () => {
+    addToCart(product, product.size, quantity);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleShare = () => {
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      navigator.share({
-        title: `${product.name} | VARNOX`,
-        text: `Check out ${product.name} at VARNOX:`,
-        url: window.location.href,
-      }).catch(() => {});
-    } else {
-      navigator.clipboard?.writeText(window.location.href);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    }
-  };
+  const noteGroups = [
+    { label: 'Top notes', notes: product.topNotes },
+    { label: 'Middle notes', notes: product.middleNotes },
+    { label: 'Base notes', notes: product.baseNotes },
+  ].filter((g) => g.notes && g.notes.length > 0);
 
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* ========================================================
-            LEFT COLUMN: IMAGE GALLERY
-        ======================================================== */}
-        <div className="lg:col-span-6 space-y-4">
-          {/* Main Large Visual Display */}
-          <div className="relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-[#EFE8E1] shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
+        <div>
+          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#E3D7C3] bg-white">
             <Image
               src={images[activeImageIndex] || images[0]}
-              alt={`${product.name} - View ${activeImageIndex + 1}`}
+              alt={product.name}
               fill
               priority
-              fetchPriority="high"
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover transition-opacity duration-300"
+              className="object-cover"
             />
-
-            {/* Badges Overlay */}
-            {product.badge && (
-              <div className="absolute top-4 left-4 z-10">
-                <span className="bg-[#C87D87] text-white text-xs font-semibold px-3 py-1 rounded-full shadow-xs tracking-wider uppercase">
-                  {product.badge}
-                </span>
-              </div>
-            )}
-
-            {discountPercent && (
-              <div className="absolute top-4 right-4 z-10">
-                <span className="bg-[#1C1917]/85 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-1 rounded-md">
-                  Save {discountPercent}%
-                </span>
-              </div>
-            )}
           </div>
-
-          {/* Thumbnails Row */}
           {images.length > 1 && (
-            <div className="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar">
+            <div className="mt-3 flex gap-3 overflow-x-auto no-scrollbar">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
+                  aria-label={`View photo ${idx + 1}`}
+                  className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 ${
                     activeImageIndex === idx
-                      ? 'border-[#C87D87] shadow-sm scale-102'
-                      : 'border-transparent opacity-75 hover:opacity-100'
+                      ? 'border-[#BA8E42]'
+                      : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
                   <Image
                     src={img}
-                    alt={`Thumbnail ${idx + 1}`}
+                    alt=""
                     fill
                     sizes="80px"
                     className="object-cover"
@@ -155,303 +93,158 @@ export default function ProductDetailInteractive({ product, settings }: Props) {
           )}
         </div>
 
-        {/* ========================================================
-            RIGHT COLUMN: CONVERSION & PRODUCT INFORMATION
-        ======================================================== */}
-        <div className="lg:col-span-6 space-y-6">
-          {/* Header & Category info */}
-          <div>
-            <div className="flex items-center justify-between text-xs font-medium text-[#6B7556] mb-1.5">
-              <span>
-                {product.category} • {product.gender} • {product.fragranceFamily}
+        <div>
+          <p className="text-sm text-[#6F675C]">{product.category}</p>
+          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium leading-tight text-[#171412]">
+            {product.name}
+          </h1>
+          {product.shortDescription && (
+            <p className="mt-3 text-base text-[#6F675C] leading-relaxed">
+              {product.shortDescription}
+            </p>
+          )}
+
+          <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-3xl font-semibold tabular-nums text-[#171412]">
+              {formatBDT(product.price * quantity)}
+            </span>
+            {hasDiscount && (
+              <span className="text-base tabular-nums text-[#6F675C] line-through">
+                {formatBDT(product.compareAtPrice! * quantity)}
               </span>
-              <button
-                type="button"
-                onClick={handleShare}
-                className="flex items-center gap-1 text-[#8A8580] hover:text-[#1C1917] transition-colors"
-                title="Share fragrance"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span className="text-[11px]">{copiedLink ? 'Link Copied!' : 'Share'}</span>
-              </button>
-            </div>
-
-            <h1 className="font-serif text-2xl sm:text-4xl font-normal text-[#1C1917] leading-tight">
-              {product.name}
-            </h1>
-
-            {product.shortDescription && (
-              <p className="text-sm text-[#6B6864] mt-1.5 font-normal">
-                {product.shortDescription}
-              </p>
             )}
-          </div>
-
-          {/* Pricing & Stock status */}
-          <div className="p-4 rounded-2xl bg-white border border-[#EFE8E1] space-y-2">
-            <div className="flex items-baseline gap-3">
-              <span className="text-2xl sm:text-3xl font-bold text-[#1C1917]">
-                {formatBDT(product.price * quantity)}
+            {quantity > 1 && (
+              <span className="text-sm text-[#6F675C]">
+                {formatBDT(product.price)} each
               </span>
-              {hasDiscount && (
-                <span className="text-base text-[#8A8580] line-through">
-                  {formatBDT(product.compareAtPrice! * quantity)}
-                </span>
-              )}
-              {quantity > 1 && (
-                <span className="text-xs text-[#6B6864]">
-                  ({formatBDT(product.price)} each)
-                </span>
-              )}
-            </div>
+            )}
+          </p>
+          <p className="mt-1.5 text-sm text-[#6F675C]">
+            {product.stock > 0
+              ? 'In stock. Cash on delivery across Bangladesh.'
+              : 'Out of stock right now. Message us on WhatsApp to ask when it is back.'}
+          </p>
 
-            {/* Ethical stock indicator */}
-            <div className="flex items-center gap-2 pt-1 text-xs">
-              {product.stock <= 0 ? (
-                <span className="inline-flex items-center gap-1.5 text-red-600 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-red-600" />
-                  Currently Out of Stock (Available on backorder via WhatsApp)
-                </span>
-              ) : product.stock <= 5 ? (
-                <span className="inline-flex items-center gap-1.5 text-amber-700 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                  Limited batch remaining: Only {product.stock} bottles in stock
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                  In Stock • Ready to dispatch in 24h
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Size Selection & Quantity Selector */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Size */}
+          <dl className="mt-6 border-t border-[#E3D7C3] text-[15px]">
             {product.size && (
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#6B7556] mb-1.5">
-                  Bottle Size / Concentration
-                </label>
-                <div className="flex items-center gap-2">
-                  <span className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FBEAD6]/60 border border-[#C87D87] text-[#1C1917]">
-                    {product.size}
-                  </span>
-                  {product.subCategory && (
-                    <span className="text-xs text-[#8A8580]">
-                      ({product.subCategory})
-                    </span>
-                  )}
-                </div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-[#E3D7C3] py-3">
+                <dt className="text-[#6F675C]">Size</dt>
+                <dd className="font-medium text-right">{product.size}</dd>
               </div>
             )}
-
-            {/* Quantity */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#6B7556] mb-1.5">
-                Quantity
-              </label>
-              <div className="inline-flex items-center bg-white border border-[#E5BCA9]/50 rounded-xl p-1">
+            <div className="flex items-center justify-between gap-4 border-b border-[#E3D7C3] py-3">
+              <dt className="text-[#6F675C]">Quantity</dt>
+              <dd className="inline-flex items-center rounded-lg border border-[#E3D7C3] bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1C1917] hover:bg-[#FAF7F2] transition-colors"
+                  aria-label="Decrease quantity"
+                  className="flex h-11 w-11 items-center justify-center text-[#171412]"
                 >
-                  <Minus className="w-3.5 h-3.5" />
+                  <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-10 text-center font-bold text-sm text-[#1C1917]">
+                <span className="w-8 text-center font-semibold tabular-nums">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1C1917] hover:bg-[#FAF7F2] transition-colors"
+                  aria-label="Increase quantity"
+                  className="flex h-11 w-11 items-center justify-center text-[#171412]"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus className="w-4 h-4" />
                 </button>
-              </div>
+              </dd>
             </div>
+          </dl>
+
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href={orderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  productId: product.id,
+                  productName: product.name,
+                  price: product.price * quantity,
+                  size: product.size,
+                  quantity,
+                  source: 'product_details_primary',
+                })
+              }
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 text-base font-semibold text-[#0B2E18] transition-colors hover:bg-[#1FBE5B]"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Order on WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={handleAddToBag}
+              className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#171412] px-6 text-base font-medium text-[#171412] transition-colors hover:bg-[#171412] hover:text-white"
+            >
+              {added ? (
+                <>
+                  <Check className="w-5 h-5" /> Added to bag
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-5 h-5" /> Add to bag
+                </>
+              )}
+            </button>
           </div>
+          <p className="mt-3 text-sm text-[#6F675C]">
+            No account needed. Pay cash when your order arrives.
+          </p>
 
-          {/* PRIMARY DOMINANT WHATSAPP CTA + ADD TO BAG */}
-          <div className="space-y-2.5 pt-2">
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <button
-                type="button"
-                onClick={handleWhatsAppOrder}
-                className={`flex-1 py-3.5 sm:py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold shadow-lg transition-all duration-200 active:scale-98 ${
-                  btnClicked
-                    ? 'bg-[#1C1917] text-white'
-                    : 'bg-[#25D366] hover:bg-[#20ba59] text-white shadow-emerald-500/20'
-                }`}
-              >
-                {btnClicked ? (
-                  <>
-                    <Check className="w-5 h-5" />
-                    <span>Opening WhatsApp...</span>
-                  </>
-                ) : (
-                  <>
-                    <MessageCircle className="w-5 h-5 fill-white" />
-                    <span>Order on WhatsApp • {formatBDT(product.price * quantity)}</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => addToCart(product, selectedSize, quantity)}
-                className="py-3.5 sm:py-4 px-6 rounded-2xl flex items-center justify-center gap-2 text-sm sm:text-base font-semibold bg-[#1C1917] hover:bg-[#BA8E42] text-white transition-all shadow-md active:scale-98"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span>Add to Bag</span>
-              </button>
-            </div>
-
-            <p className="text-[11px] text-center text-[#8A8580]">
-              Instant checkout • Cash on Delivery across Bangladesh • No account required
-            </p>
-          </div>
-
-          {/* Performance & Longevity Meters */}
-          {(product.longevity || product.projection) && (
-            <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-white border border-[#EFE8E1]">
-              {product.longevity && (
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF7F2] text-[#C87D87] flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#8A8580] block">
-                      Longevity
-                    </span>
-                    <span className="text-xs font-semibold text-[#1C1917]">
-                      {product.longevity}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {product.projection && (
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF7F2] text-[#6B7556] flex items-center justify-center shrink-0">
-                    <Wind className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#8A8580] block">
-                      Sillage & Projection
-                    </span>
-                    <span className="text-xs font-semibold text-[#1C1917]">
-                      {product.projection}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Fragrance Olfactory Pyramid (Top, Heart, Base Notes) */}
-          {(product.topNotes?.length > 0 ||
-            product.middleNotes?.length > 0 ||
-            product.baseNotes?.length > 0) && (
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#EFE8E1] space-y-4">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#C87D87]" />
-                <h3 className="font-serif text-base font-semibold text-[#1C1917]">
-                  Olfactory Pyramid
-                </h3>
-              </div>
-
-              {/* Top Notes */}
-              {product.topNotes?.length > 0 && (
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7556] block mb-1.5">
-                    Top Notes (First 15-30 Mins)
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.topNotes.map((note, i) => (
-                      <span
-                        key={i}
-                        className="text-xs px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#EFE8E1] text-[#1C1917]"
-                      >
-                        {note}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Middle / Heart Notes */}
-              {product.middleNotes?.length > 0 && (
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C87D87] block mb-1.5">
-                    Heart Notes (2 - 6 Hours)
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.middleNotes.map((note, i) => (
-                      <span
-                        key={i}
-                        className="text-xs px-2.5 py-1 rounded-md bg-[#F9EBEE] border border-[#EFE8E1] text-[#1C1917]"
-                      >
-                        {note}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Base Notes */}
-              {product.baseNotes?.length > 0 && (
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C4033] block mb-1.5">
-                    Base Notes (Dry Down & Trail)
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.baseNotes.map((note, i) => (
-                      <span
-                        key={i}
-                        className="text-xs px-2.5 py-1 rounded-md bg-[#FBEAD6]/50 border border-[#E5BCA9]/60 text-[#1C1917]"
-                      >
-                        {note}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Description & Story */}
           {product.description && (
-            <div className="p-5 rounded-2xl bg-white border border-[#EFE8E1]">
-              <h3 className="font-serif text-base font-semibold text-[#1C1917] mb-2">
-                About The Blend
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6B6864] leading-relaxed whitespace-pre-line">
+            <div className="mt-10 border-t border-[#E3D7C3] pt-6">
+              <h2 className="font-serif text-xl font-medium">
+                About this product
+              </h2>
+              <p className="mt-2 text-[15px] text-[#44403C] leading-relaxed whitespace-pre-line">
                 {product.description}
               </p>
             </div>
           )}
 
-          {/* Trust Guarantees */}
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="flex items-center gap-2.5 text-xs text-[#6B6864]">
-              <ShieldCheck className="w-4 h-4 text-[#6B7556] shrink-0" />
-              <span>Carefully Selected Fragrances</span>
+          {noteGroups.length > 0 && (
+            <div className="mt-8 border-t border-[#E3D7C3] pt-6">
+              <h2 className="font-serif text-xl font-medium">Fragrance notes</h2>
+              <dl className="mt-3 space-y-2 text-[15px]">
+                {noteGroups.map((g) => (
+                  <div key={g.label} className="flex gap-4">
+                    <dt className="w-28 shrink-0 text-[#6F675C]">{g.label}</dt>
+                    <dd>{g.notes.join(', ')}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="flex items-center gap-2.5 text-xs text-[#6B6864]">
-              <Truck className="w-4 h-4 text-[#C87D87] shrink-0" />
-              <span>Fast 24-48h Delivery</span>
-            </div>
-          </div>
+          )}
+
+          {(product.longevity || product.projection) && (
+            <dl className="mt-8 border-t border-[#E3D7C3] pt-6 space-y-2 text-[15px]">
+              {product.longevity && (
+                <div className="flex gap-4">
+                  <dt className="w-28 shrink-0 text-[#6F675C]">Lasts</dt>
+                  <dd>{product.longevity}</dd>
+                </div>
+              )}
+              {product.projection && (
+                <div className="flex gap-4">
+                  <dt className="w-28 shrink-0 text-[#6F675C]">Strength</dt>
+                  <dd>{product.projection}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </div>
       </div>
 
-      {/* Mobile Sticky Bar for Frictionless 1-Tap Ordering */}
       <StickyWhatsAppBar
         product={product}
-        selectedSize={selectedSize}
+        selectedSize={product.size}
         quantity={quantity}
         whatsappNumber={settings.whatsappNumber}
       />

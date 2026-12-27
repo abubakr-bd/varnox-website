@@ -24,21 +24,15 @@ export const metadata: Metadata = {
     default: "VARNOX | Discover 4 Scents. Find Your Signature.",
     template: "%s | VARNOX Bangladesh",
   },
-  description: "Experience curated extrait de parfums and pure concentrated attars across Bangladesh. High longevity, transparent pricing, and 1-tap WhatsApp direct delivery nationwide.",
+  description: "VARNOX Discovery Kit: four 3.5ml roll-on perfumes for ৳399. Order on WhatsApp, cash on delivery across Bangladesh.",
   keywords: [
     "Varnox perfume",
-    "perfume price in bangladesh",
-    "luxury perfume dhaka",
-    "best attar in bangladesh",
-    "oud perfume bd",
-    "extrait de parfum bangladesh",
-    "buy perfume online dhaka",
-    "fragrance discovery box bd",
-    "long lasting perfume bangladesh",
-    "cash on delivery perfume dhaka",
-    "authentic french perfumes bangladesh"
+    "perfume price in Bangladesh",
+    "perfume discovery kit Bangladesh",
+    "roll-on perfume Bangladesh",
+    "cash on delivery perfume Dhaka"
   ],
-  authors: [{ name: "VARNOX Haute Parfumerie Dhaka" }],
+  authors: [{ name: "VARNOX" }],
   creator: "VARNOX Bangladesh",
   publisher: "VARNOX",
   formatDetection: {
@@ -51,24 +45,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "VARNOX | Discovery Kit Bangladesh",
-    description: "Curated boutique perfumes and artisanal attars in Bangladesh. Order directly in 1-tap via WhatsApp.",
+    description: "Four roll-on scents in one kit for ৳399. Order on WhatsApp, cash on delivery.",
     url: 'https://varnox-website-omega.vercel.app',
     type: "website",
     locale: "en_BD",
-    siteName: "VARNOX Haute Parfumerie",
+    siteName: "VARNOX",
     images: [
       {
         url: "/images/varnox-logo.png",
         width: 600,
         height: 600,
-        alt: "VARNOX Golden Claw Insignia Emblem",
+        alt: "VARNOX logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "VARNOX | Discovery Kit Bangladesh",
-    description: "Artisanal extrait de parfums & pure attars with nationwide COD delivery across Bangladesh.",
+    description: "Four roll-on scents in one kit for ৳399. Order on WhatsApp, cash on delivery across Bangladesh.",
     images: ["/images/varnox-logo.png"],
   },
   icons: {
@@ -115,12 +109,12 @@ export default async function RootLayout({
         "@type": "Organization",
         "@id": "https://varnox-website-omega.vercel.app/#organization",
         "name": "VARNOX",
-        "alternateName": "Varnox Perfumes Dhaka",
+        "alternateName": "VARNOX Bangladesh",
         "url": "https://varnox-website-omega.vercel.app",
         "logo": {
           "@type": "ImageObject",
           "url": "https://varnox-website-omega.vercel.app/images/varnox-logo.png",
-          "caption": "VARNOX Brand Emblem"
+          "caption": "VARNOX logo"
         },
         "sameAs": [
           "https://www.facebook.com/Varnoxbd/",
@@ -139,7 +133,7 @@ export default async function RootLayout({
         "@id": "https://varnox-website-omega.vercel.app/#website",
         "url": "https://varnox-website-omega.vercel.app",
         "name": "VARNOX",
-        "description": "Affordable luxury fragrance discovery in Bangladesh.",
+        "description": "Perfume discovery kits in Bangladesh. Order on WhatsApp, cash on delivery.",
         "publisher": {
           "@id": "https://varnox-website-omega.vercel.app/#organization"
         }
@@ -147,11 +141,11 @@ export default async function RootLayout({
       {
         "@type": "Store",
         "@id": "https://varnox-website-omega.vercel.app/#store",
-        "name": "VARNOX Haute Parfumerie",
+        "name": "VARNOX",
         "url": "https://varnox-website-omega.vercel.app",
         "image": "https://varnox-website-omega.vercel.app/images/varnox-logo.png",
         "telephone": "+8801777808328",
-        "priceRange": "৳৳",
+        "priceRange": "৳399",
         "currenciesAccepted": "BDT",
         "paymentAccepted": "Cash on Delivery, bKash"
       }
@@ -166,7 +160,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAF7F2] text-[#1C1917] font-sans antialiased selection:bg-[#BA8E42]/20 selection:text-[#BA8E42] pb-16 lg:pb-0">
+      <body className="min-h-screen bg-[#FAF6EF] text-[#171412] font-sans antialiased pb-14 lg:pb-0">
         <CartProvider>
           {children}
           <CartDrawer
