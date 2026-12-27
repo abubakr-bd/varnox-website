@@ -585,11 +585,11 @@ export default function AdminSettingsPage() {
             </label>
             <input
               type="text"
-              value={settings.adminSecretKey || 'VERNOX-ADMIN-808328'}
+              value={settings.adminSecretKey || 'VARNOX-ADMIN-808328'}
               onChange={(e) =>
                 setSettings({ ...settings, adminSecretKey: e.target.value })
               }
-              placeholder="VERNOX-ADMIN-808328"
+              placeholder="VARNOX-ADMIN-808328"
               className="w-full px-3.5 py-2.5 bg-[#252220] border border-[#BA8E42]/50 rounded-xl text-sm text-white font-mono tracking-wider focus:outline-none focus:border-[#BA8E42]"
             />
             <p className="text-[11px] text-[#FAF7F2]/50 mt-1.5 flex items-center gap-1">

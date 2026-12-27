@@ -19,14 +19,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://vernoxbd.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://varnox-website-omega.vercel.app'),
   title: {
-    default: "VERNOX | Affordable Luxury Fragrance Discovery Dhaka, Bangladesh",
-    template: "%s | VERNOX Perfumes Bangladesh",
+    default: "VARNOX | Discover 4 Scents. Find Your Signature.",
+    template: "%s | VARNOX Bangladesh",
   },
   description: "Experience curated extrait de parfums and pure concentrated attars across Bangladesh. High longevity, transparent pricing, and 1-tap WhatsApp direct delivery nationwide.",
   keywords: [
-    "Vernox perfume",
+    "Varnox perfume",
     "perfume price in bangladesh",
     "luxury perfume dhaka",
     "best attar in bangladesh",
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     "cash on delivery perfume dhaka",
     "authentic french perfumes bangladesh"
   ],
-  authors: [{ name: "VERNOX Haute Parfumerie Dhaka" }],
-  creator: "VERNOX Bangladesh",
-  publisher: "VERNOX",
+  authors: [{ name: "VARNOX Haute Parfumerie Dhaka" }],
+  creator: "VARNOX Bangladesh",
+  publisher: "VARNOX",
   formatDetection: {
     telephone: true,
     email: true,
@@ -50,24 +50,24 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "VERNOX | Luxury Fragrance Discovery Dhaka",
+    title: "VARNOX | Discovery Kit Bangladesh",
     description: "Curated boutique perfumes and artisanal attars in Bangladesh. Order directly in 1-tap via WhatsApp.",
-    url: 'https://vernoxbd.com',
+    url: 'https://varnox-website-omega.vercel.app',
     type: "website",
     locale: "en_BD",
-    siteName: "VERNOX Haute Parfumerie",
+    siteName: "VARNOX Haute Parfumerie",
     images: [
       {
         url: "/images/varnox-logo.png",
         width: 600,
         height: 600,
-        alt: "VERNOX Golden Claw Insignia Emblem",
+        alt: "VARNOX Golden Claw Insignia Emblem",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VERNOX | Luxury Fragrances Bangladesh",
+    title: "VARNOX | Discovery Kit Bangladesh",
     description: "Artisanal extrait de parfums & pure attars with nationwide COD delivery across Bangladesh.",
     images: ["/images/varnox-logo.png"],
   },
@@ -113,14 +113,14 @@ export default async function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://vernoxbd.com/#organization",
-        "name": "VERNOX",
-        "alternateName": "Vernox Perfumes Dhaka",
-        "url": "https://vernoxbd.com",
+        "@id": "https://varnox-website-omega.vercel.app/#organization",
+        "name": "VARNOX",
+        "alternateName": "Varnox Perfumes Dhaka",
+        "url": "https://varnox-website-omega.vercel.app",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://vernoxbd.com/images/varnox-logo.png",
-          "caption": "VERNOX Brand Emblem"
+          "url": "https://varnox-website-omega.vercel.app/images/varnox-logo.png",
+          "caption": "VARNOX Brand Emblem"
         },
         "sameAs": [
           "https://www.facebook.com/Varnoxbd/",
@@ -136,32 +136,24 @@ export default async function RootLayout({
       },
       {
         "@type": "WebSite",
-        "@id": "https://vernoxbd.com/#website",
-        "url": "https://vernoxbd.com",
-        "name": "VERNOX",
+        "@id": "https://varnox-website-omega.vercel.app/#website",
+        "url": "https://varnox-website-omega.vercel.app",
+        "name": "VARNOX",
         "description": "Affordable luxury fragrance discovery in Bangladesh.",
         "publisher": {
-          "@id": "https://vernoxbd.com/#organization"
+          "@id": "https://varnox-website-omega.vercel.app/#organization"
         }
       },
       {
         "@type": "Store",
-        "@id": "https://vernoxbd.com/#store",
-        "name": "VERNOX Haute Parfumerie",
-        "url": "https://vernoxbd.com",
-        "image": "https://vernoxbd.com/images/varnox-logo.png",
+        "@id": "https://varnox-website-omega.vercel.app/#store",
+        "name": "VARNOX Haute Parfumerie",
+        "url": "https://varnox-website-omega.vercel.app",
+        "image": "https://varnox-website-omega.vercel.app/images/varnox-logo.png",
         "telephone": "+8801777808328",
         "priceRange": "৳৳",
         "currenciesAccepted": "BDT",
-        "paymentAccepted": "Cash on Delivery, bKash",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Banani & Dhanmondi",
-          "addressLocality": "Dhaka",
-          "addressRegion": "Dhaka",
-          "postalCode": "1213",
-          "addressCountry": "BD"
-        }
+        "paymentAccepted": "Cash on Delivery, bKash"
       }
     ]
   };
@@ -179,7 +171,7 @@ export default async function RootLayout({
           {children}
           <CartDrawer
             whatsappNumber={settings?.whatsappNumber || '8801777808328'}
-            freeShippingThreshold={settings?.freeShippingThreshold || 2500}
+            freeShippingThreshold={settings?.freeShippingThreshold || 0}
           />
           <MobileBottomNav whatsappNumber={settings?.whatsappNumber || '8801777808328'} />
         </CartProvider>

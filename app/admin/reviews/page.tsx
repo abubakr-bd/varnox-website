@@ -307,7 +307,7 @@ export default function AdminReviewsPage() {
                   onChange={(e) =>
                     setEditingRev({ ...editingRev, productName: e.target.value })
                   }
-                  placeholder="e.g. Vernox Saffron Noir"
+                  placeholder="e.g. Varnox Saffron Noir"
                   className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs"
                 />
               </div>

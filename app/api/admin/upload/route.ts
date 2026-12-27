@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminRequest } from '@/lib/auth/server-auth';
 import fs from 'fs';
+import { supabaseServer, isSupabaseServerConfigured } from '@/lib/supabase/server';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';
@@ -42,14 +43,37 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Save locally into public/uploads
+    const ext = file.name.split('.').pop() || 'jpg';
+    const cleanFileName = `varnox-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${ext}`;
+
+    // On Vercel the filesystem is read-only, so uploads go to Supabase
+    // Storage (public bucket "uploads") whenever Supabase is configured.
+    if (isSupabaseServerConfigured && supabaseServer) {
+      const { error: uploadError } = await supabaseServer.storage
+        .from('uploads')
+        .upload(cleanFileName, buffer, { contentType: file.type, upsert: false });
+      if (uploadError) {
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              'Supabase upload failed: ' +
+              uploadError.message +
+              '. Make sure a public Storage bucket named "uploads" exists in Supabase.',
+          },
+          { status: 500 }
+        );
+      }
+      const { data } = supabaseServer.storage.from('uploads').getPublicUrl(cleanFileName);
+      return NextResponse.json({ success: true, url: data.publicUrl, fileName: cleanFileName });
+    }
+
+    // Local dev fallback: save into public/uploads
     const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
     if (!fs.existsSync(uploadsDir)) {
       fs.mkdirSync(uploadsDir, { recursive: true });
     }
 
-    const ext = file.name.split('.').pop() || 'jpg';
-    const cleanFileName = `vernox-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${ext}`;
     const filePath = path.join(uploadsDir, cleanFileName);
 
     fs.writeFileSync(filePath, buffer);

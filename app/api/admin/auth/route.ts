@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const key = body.secretKey || body.passkey || body.key;
-    const email = body.email ? body.email.trim() : 'owner@vernoxbd.com';
+    const email = body.email ? body.email.trim() : 'owner@varnox-website-omega.vercel.app';
 
     if (!key) {
       return NextResponse.json(
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       req.headers.get('x-forwarded-proto') === 'https' ||
       req.nextUrl?.protocol === 'https:';
 
-    response.cookies.set('vernox_admin_session', sessionToken, {
+    response.cookies.set('varnox_admin_session', sessionToken, {
       httpOnly: true,
       secure: isHttps,
       sameSite: 'lax',
@@ -126,7 +126,7 @@ export async function PUT(req: NextRequest) {
       req.headers.get('x-forwarded-proto') === 'https' ||
       req.nextUrl?.protocol === 'https:';
 
-    response.cookies.set('vernox_admin_session', freshToken, {
+    response.cookies.set('varnox_admin_session', freshToken, {
       httpOnly: true,
       secure: isHttps,
       sameSite: 'lax',
@@ -145,7 +145,7 @@ export async function PUT(req: NextRequest) {
 
 export async function DELETE() {
   const response = NextResponse.json({ success: true, message: 'Admin panel locked / logged out' });
-  response.cookies.set('vernox_admin_session', '', {
+  response.cookies.set('varnox_admin_session', '', {
     httpOnly: true,
     path: '/',
     maxAge: 0,
