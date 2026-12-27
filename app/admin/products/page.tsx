@@ -766,7 +766,7 @@ function ProductsManager() {
                       onChange={(e) =>
                         setEditingProduct({ ...editingProduct, name: e.target.value })
                       }
-                      placeholder="e.g. Vernox Saffron Noir"
+                      placeholder="e.g. Varnox Saffron Noir"
                       className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs text-[#1C1917] focus:outline-none focus:border-[#C87D87]"
                     />
                   </div>
