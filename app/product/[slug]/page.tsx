@@ -42,15 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: 'Fragrance Not Found | VERNOX',
+      title: 'Fragrance Not Found | VARNOX',
     };
   }
 
   return {
-    title: `${product.name} | VERNOX Dhaka`,
+    title: `${product.name} | VARNOX Dhaka`,
     description: product.shortDescription || product.description?.slice(0, 160),
     openGraph: {
-      title: `${product.name} - ৳${product.price} | VERNOX`,
+      title: `${product.name} - ৳${product.price} | VARNOX`,
       description: product.shortDescription,
       images: [
         {
@@ -99,18 +99,18 @@ export default async function ProductDetailPage({ params }: Props) {
     "sku": product.sku,
     "brand": {
       "@type": "Brand",
-      "name": "VERNOX"
+      "name": "VARNOX"
     },
     "offers": {
       "@type": "Offer",
-      "url": `https://vernoxbd.com/product/${product.slug}`,
+      "url": `https://varnox-website-omega.vercel.app/product/${product.slug}`,
       "priceCurrency": "BDT",
       "price": product.price,
       "availability": product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@type": "Organization",
-        "name": "VERNOX"
+        "name": "VARNOX"
       }
     }
   };
@@ -161,12 +161,26 @@ export default async function ProductDetailPage({ params }: Props) {
             settings={settings}
           />
 
+          {/* Ordering Process */}
+          <section className="mt-12 bg-white rounded-2xl border border-[#EFE8E1] p-5 sm:p-6">
+            <h3 className="font-serif text-lg sm:text-xl font-medium text-[#1C1917]">How to order</h3>
+            <ol className="mt-3 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs sm:text-sm text-[#44403C]">
+              <li><strong className="text-[#BA8E42]">1.</strong> Tap Buy Now or WhatsApp Order</li>
+              <li><strong className="text-[#BA8E42]">2.</strong> Confirm name, address and quantity on WhatsApp</li>
+              <li><strong className="text-[#BA8E42]">3.</strong> We confirm your order and delivery</li>
+              <li><strong className="text-[#BA8E42]">4.</strong> Pay cash on delivery</li>
+            </ol>
+            <p className="text-[11px] text-[#8A8580] mt-3">
+              Delivery across Bangladesh. Questions about a scent? Message us on WhatsApp before ordering.
+            </p>
+          </section>
+
           {/* Customer Reviews Section */}
           {productReviews.length > 0 && (
             <section className="mt-16 pt-12 border-t border-[#EFE8E1]">
               <div className="text-center sm:text-left mb-8">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C87D87]">
-                  Verified Impressions
+                  Customer Reviews
                 </span>
                 <h3 className="font-serif text-2xl font-medium text-[#1C1917] mt-1">
                   Customer Experiences

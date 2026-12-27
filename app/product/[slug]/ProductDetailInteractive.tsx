@@ -80,8 +80,8 @@ export default function ProductDetailInteractive({ product, settings }: Props) {
   const handleShare = () => {
     if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({
-        title: `${product.name} | VERNOX`,
-        text: `Check out ${product.name} at VERNOX Haute Parfumerie Dhaka:`,
+        title: `${product.name} | VARNOX`,
+        text: `Check out ${product.name} at VARNOX:`,
         url: window.location.href,
       }).catch(() => {});
     } else {
@@ -289,7 +289,7 @@ export default function ProductDetailInteractive({ product, settings }: Props) {
                 {btnClicked ? (
                   <>
                     <Check className="w-5 h-5" />
-                    <span>Connecting with Vernox Concierge...</span>
+                    <span>Opening WhatsApp...</span>
                   </>
                 ) : (
                   <>
@@ -438,7 +438,7 @@ export default function ProductDetailInteractive({ product, settings }: Props) {
           <div className="grid grid-cols-2 gap-3 pt-2">
             <div className="flex items-center gap-2.5 text-xs text-[#6B6864]">
               <ShieldCheck className="w-4 h-4 text-[#6B7556] shrink-0" />
-              <span>100% Guaranteed Authentic</span>
+              <span>Carefully Selected Fragrances</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-[#6B6864]">
               <Truck className="w-4 h-4 text-[#C87D87] shrink-0" />

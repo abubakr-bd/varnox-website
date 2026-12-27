@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getProducts } from '@/lib/data/store';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://vernoxbd.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://varnox-website-omega.vercel.app';
   const products = await getProducts(false);
 
   const productUrls: MetadataRoute.Sitemap = products.map((p) => ({

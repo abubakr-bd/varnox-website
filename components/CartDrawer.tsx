@@ -24,7 +24,7 @@ interface CartDrawerProps {
 
 export default function CartDrawer({
   whatsappNumber = '8801777808328',
-  freeShippingThreshold = 2500,
+  freeShippingThreshold = 0,
 }: CartDrawerProps) {
   const {
     cartItems,
@@ -40,12 +40,12 @@ export default function CartDrawer({
   if (!isCartOpen) return null;
 
   const diffForFreeShipping = freeShippingThreshold - totalPrice;
-  const isFreeShipping = diffForFreeShipping <= 0;
-  const freeShippingProgress = Math.min(100, Math.round((totalPrice / freeShippingThreshold) * 100));
+  const isFreeShipping = freeShippingThreshold > 0 && diffForFreeShipping <= 0;
+  const freeShippingProgress = freeShippingThreshold > 0 ? Math.min(100, Math.round((totalPrice / freeShippingThreshold) * 100)) : 0;
 
   // Build WhatsApp Multi-Item Order Message
   const buildMultiOrderMessage = () => {
-    let msg = `Hello Vernox,\nI would like to place an order from your fragrance atelier:\n\n`;
+    let msg = `Hello Varnox,\nI would like to place an order from your fragrance atelier:\n\n`;
     cartItems.forEach((item, idx) => {
       msg += `${idx + 1}. ${item.name} (${item.size || '50ml'}) x ${item.quantity} = ৳${(
         item.price * item.quantity
@@ -97,7 +97,8 @@ export default function CartDrawer({
           </button>
         </div>
 
-        {/* Free Shipping Progress Ribbon */}
+        {/* Free Shipping Progress Ribbon (only when a threshold is set in admin) */}
+        {freeShippingThreshold > 0 && (
         <div className="bg-[#FAF0E6] px-4 py-2.5 border-b border-[#E5BCA9]/50 shrink-0">
           <div className="flex items-center justify-between text-[11px] font-medium text-[#1C1917] mb-1">
             <span className="flex items-center gap-1">
@@ -123,6 +124,8 @@ export default function CartDrawer({
             />
           </div>
         </div>
+
+        )}
 
         {/* Items List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
