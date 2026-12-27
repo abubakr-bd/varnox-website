@@ -16,7 +16,7 @@ export function middleware(req: NextRequest) {
   if (pathname === '/admin/login' || pathname.startsWith('/api/admin/auth')) {
     // If user is already unlocked and visits /admin/login, forward to /admin
     if (pathname === '/admin/login') {
-      const sessionCookie = req.cookies.get('vernox_admin_session')?.value;
+      const sessionCookie = req.cookies.get('varnox_admin_session')?.value;
       if (
         sessionCookie &&
         verifySessionTokenWithKey(sessionCookie, activeKey).valid
@@ -32,7 +32,7 @@ export function middleware(req: NextRequest) {
   }
 
   // Check session cookie or Authorization header
-  const sessionCookie = req.cookies.get('vernox_admin_session')?.value;
+  const sessionCookie = req.cookies.get('varnox_admin_session')?.value;
   const authHeader = req.headers.get('authorization')?.replace('Bearer ', '');
   const token = sessionCookie || authHeader;
 
@@ -57,7 +57,7 @@ export function middleware(req: NextRequest) {
   }
 
   // Attach verified user and pathname headers for layouts
-  requestHeaders.set('x-admin-email', verification.email || 'owner@vernoxbd.com');
+  requestHeaders.set('x-admin-email', verification.email || 'owner@varnox-website-omega.vercel.app');
   requestHeaders.set('x-admin-role', verification.role || 'Owner');
 
   return NextResponse.next({

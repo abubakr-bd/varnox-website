@@ -80,17 +80,18 @@ export interface HomepageConfig {
     buttonText: string;
     buttonLink: string;
     image: string;
+    price?: string;
   };
   sections: {
     categoriesEnabled: boolean;
     bestSellersEnabled: boolean;
     fragranceDiscoveryEnabled: boolean;
     newArrivalsEnabled: boolean;
-    whyVernoxEnabled: boolean;
+    whyVarnoxEnabled: boolean;
     reviewsEnabled: boolean;
     finalCtaEnabled: boolean;
   };
-  whyVernox: TrustPillar[];
+  whyVarnox: TrustPillar[];
   finalCta: {
     title: string;
     subtitle: string;

@@ -1,5 +1,5 @@
 -- =========================================================================
--- VERNOX BOUTIQUE PARFUMERIE - SUPABASE DATABASE SCHEMA & RLS POLICIES
+-- VARNOX BOUTIQUE PARFUMERIE - SUPABASE DATABASE SCHEMA & RLS POLICIES
 -- =========================================================================
 
 -- Enable UUID extension if needed
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS authorized_admins (
 
 -- Seed initial owner account
 INSERT INTO authorized_admins (email, role)
-VALUES ('owner@vernoxbd.com', 'Owner')
+VALUES ('owner@varnox-website-omega.vercel.app', 'Owner')
 ON CONFLICT (email) DO NOTHING;
 
 -- 2. PRODUCTS TABLE
@@ -182,3 +182,27 @@ CREATE POLICY "Admins have full access to admin list"
 ON authorized_admins FOR ALL
 USING (is_admin_user())
 WITH CHECK (is_admin_user());
+
+-- =========================================================================
+-- STORAGE: public "uploads" bucket for admin image/poster uploads
+-- Run once in Supabase SQL editor (or create the bucket in Storage UI).
+-- =========================================================================
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('uploads', 'uploads', TRUE)
+ON CONFLICT (id) DO UPDATE SET public = TRUE;
+
+CREATE POLICY "Public can view uploads"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'uploads');
+
+CREATE POLICY "Admins can upload images"
+ON storage.objects FOR INSERT
+WITH CHECK (bucket_id = 'uploads' AND is_admin_user());
+
+CREATE POLICY "Admins can update uploads"
+ON storage.objects FOR UPDATE
+USING (bucket_id = 'uploads' AND is_admin_user());
+
+CREATE POLICY "Admins can delete uploads"
+ON storage.objects FOR DELETE
+USING (bucket_id = 'uploads' AND is_admin_user());

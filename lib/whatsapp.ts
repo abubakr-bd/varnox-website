@@ -29,7 +29,7 @@ export function buildWhatsAppOrderUrl({
 }: WhatsAppOrderParams): string {
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
 
-  let message = `Hello Vernox,\nI want to order:\n\nProduct: ${productName}\nPrice: ${formatBDT(price)}`;
+  let message = `Hello Varnox,\nI want to order:\n\nProduct: ${productName}\nPrice: ${formatBDT(price)}`;
 
   if (size) {
     message += `\nSize: ${size}`;
@@ -51,7 +51,7 @@ export function buildWhatsAppOrderUrl({
  * Builds a direct general consultation WhatsApp link
  */
 export function buildWhatsAppChatUrl(
-  message = 'Hello Vernox, I would like to inquire about your fragrance collection and recommendations.',
+  message = 'Hello Varnox, I would like to inquire about your fragrance collection and recommendations.',
   whatsappNumber = DEFAULT_WHATSAPP_NUMBER
 ): string {
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');

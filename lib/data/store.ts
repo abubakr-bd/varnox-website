@@ -101,9 +101,166 @@ function writeLocalDb(data: LocalDatabase): void {
   }
 }
 
+
+/* ==================== SUPABASE CONFIG + SEED MIGRATION ==================== */
+
+let seedMigrationPromise: Promise<void> | null = null;
+
+/**
+ * One-time migration (seed v2, Dec 2026): brand VARNOX, only the Discovery
+ * Kit active, old categories/reviews deactivated, homepage/settings stored
+ * in store_configs. Runs once per process; after seed_version=2 is saved,
+ * admin edits are never overwritten by this code.
+ */
+function ensureSeedMigration(): Promise<void> {
+  if (!isSupabaseServerConfigured || !supabaseServer) return Promise.resolve();
+  if (seedMigrationPromise) return seedMigrationPromise;
+  seedMigrationPromise = (async () => {
+    try {
+      const { data: versionRow } = await supabaseServer
+        .from('store_configs')
+        .select('data')
+        .eq('key', 'seed_version')
+        .maybeSingle();
+      if (versionRow?.data?.version >= 2) return;
+
+      const kit = INITIAL_PRODUCTS[0];
+      const { data: rows } = await supabaseServer.from('products').select('*');
+      if (rows && rows.length > 0) {
+        const target =
+          rows.find((r: any) => r.slug === kit.slug) ||
+          rows.find((r: any) => r.id === kit.id) ||
+          rows.find((r: any) => /winter|coffret|discovery/i.test(r.name || '')) ||
+          rows[0];
+        await supabaseServer
+          .from('products')
+          .update(mapToSupabaseProduct({ ...kit, id: target.id }))
+          .eq('id', target.id);
+        for (const row of rows) {
+          if (row.id !== target.id) {
+            await supabaseServer
+              .from('products')
+              .update({ is_active: false, is_featured: false, is_bestseller: false, is_new: false })
+              .eq('id', row.id);
+          }
+        }
+      } else {
+        await supabaseServer.from('products').insert([mapToSupabaseProduct(kit)]);
+      }
+
+      const kitCategory = INITIAL_CATEGORIES[0];
+      const { data: catRows } = await supabaseServer.from('categories').select('*');
+      if (catRows) {
+        for (const row of catRows) {
+          if (row.slug !== kitCategory.slug && row.is_active) {
+            await supabaseServer.from('categories').update({ is_active: false }).eq('id', row.id);
+          }
+        }
+      }
+      await supabaseServer.from('categories').upsert([mapToSupabaseCategory(kitCategory)], {
+        onConflict: 'id',
+      });
+
+      await supabaseServer
+        .from('reviews')
+        .update({ is_active: false, is_featured: false })
+        .neq('id', '');
+
+      await supabaseServer.from('store_configs').upsert(
+        [
+          { key: 'homepage', data: INITIAL_HOMEPAGE_CONFIG },
+          { key: 'settings', data: { ...INITIAL_SETTINGS, adminSecretKey: '' } },
+          { key: 'seed_version', data: { version: 2 } },
+        ],
+        { onConflict: 'key' }
+      );
+    } catch (e) {
+      console.error('Seed migration error (continuing with local seed):', e);
+    }
+  })();
+  return seedMigrationPromise;
+}
+
+async function readStoreConfig<T>(key: string): Promise<T | null> {
+  if (!isSupabaseServerConfigured || !supabaseServer) return null;
+  try {
+    const { data, error } = await supabaseServer
+      .from('store_configs')
+      .select('data')
+      .eq('key', key)
+      .maybeSingle();
+    if (!error && data?.data) return data.data as T;
+  } catch (e) {
+    console.error(`Supabase readStoreConfig(${key}) fallback:`, e);
+  }
+  return null;
+}
+
+async function writeStoreConfig(key: string, data: unknown): Promise<void> {
+  if (!isSupabaseServerConfigured || !supabaseServer) return;
+  try {
+    await supabaseServer.from('store_configs').upsert([{ key, data }], { onConflict: 'key' });
+  } catch (e) {
+    console.error(`Supabase writeStoreConfig(${key}) sync error:`, e);
+  }
+}
+
+function mapSupabaseCategory(row: any): Category {
+  return {
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    description: row.description || '',
+    image: row.image || '',
+    sortOrder: Number(row.sort_order || 0),
+    isActive: Boolean(row.is_active),
+  };
+}
+
+function mapToSupabaseCategory(c: Category): any {
+  return {
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    description: c.description,
+    image: c.image,
+    sort_order: c.sortOrder,
+    is_active: c.isActive,
+  };
+}
+
+function mapSupabaseReview(row: any): Review {
+  return {
+    id: row.id,
+    name: row.name,
+    rating: Number(row.rating || 5),
+    review: row.review,
+    productName: row.product_name || '',
+    image: row.image || '',
+    date: row.date || '',
+    isFeatured: Boolean(row.is_featured),
+    isActive: Boolean(row.is_active),
+  };
+}
+
+function mapToSupabaseReview(r: Review): any {
+  return {
+    id: r.id,
+    name: r.name,
+    rating: r.rating,
+    review: r.review,
+    product_name: r.productName || '',
+    image: r.image || '',
+    date: r.date,
+    is_featured: r.isFeatured,
+    is_active: r.isActive,
+  };
+}
+
 /* ==================== PRODUCTS ==================== */
 
 export async function getProducts(includeInactive = false): Promise<Product[]> {
+  await ensureSeedMigration();
   if (isSupabaseServerConfigured && supabaseServer) {
     try {
       let query = supabaseServer
@@ -247,6 +404,21 @@ export async function duplicateProduct(id: string): Promise<Product | null> {
 /* ==================== CATEGORIES ==================== */
 
 export async function getCategories(includeInactive = false): Promise<Category[]> {
+  await ensureSeedMigration();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      const { data, error } = await supabaseServer
+        .from('categories')
+        .select('*')
+        .order('sort_order', { ascending: true });
+      if (!error && data && data.length > 0) {
+        const list = data.map(mapSupabaseCategory);
+        return includeInactive ? list : list.filter((c) => c.isActive);
+      }
+    } catch (e) {
+      console.error('Supabase getCategories fallback:', e);
+    }
+  }
   const db = readLocalDb();
   let list = db.categories;
   if (!includeInactive) {
@@ -274,6 +446,11 @@ export async function createCategory(
   db.categories.push(newCat);
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('categories').upsert([mapToSupabaseCategory(newCat)], { onConflict: 'id' });
+    } catch (e) { console.error('Supabase createCategory sync error:', e); }
+  }
   return newCat;
 }
 
@@ -288,6 +465,11 @@ export async function updateCategory(
   db.categories[idx] = { ...db.categories[idx], ...updates };
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('categories').upsert([mapToSupabaseCategory(db.categories[idx])], { onConflict: 'id' });
+    } catch (e) { console.error('Supabase updateCategory sync error:', e); }
+  }
   return db.categories[idx];
 }
 
@@ -297,12 +479,33 @@ export async function deleteCategory(id: string): Promise<boolean> {
   db.categories = db.categories.filter((c) => c.id !== id);
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('categories').delete().eq('id', id);
+    } catch (e) { console.error('Supabase deleteCategory sync error:', e); }
+  }
   return db.categories.length < before;
 }
 
 /* ==================== REVIEWS ==================== */
 
 export async function getReviews(includeInactive = false): Promise<Review[]> {
+  await ensureSeedMigration();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      const { data, error } = await supabaseServer
+        .from('reviews')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (!error && data && data.length > 0) {
+        const list = data.map(mapSupabaseReview);
+        return includeInactive ? list : list.filter((r) => r.isActive);
+      }
+      if (!error && data && data.length === 0) return [];
+    } catch (e) {
+      console.error('Supabase getReviews fallback:', e);
+    }
+  }
   const db = readLocalDb();
   let list = db.reviews;
   if (!includeInactive) {
@@ -329,6 +532,11 @@ export async function createReview(
   db.reviews.unshift(newRev);
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('reviews').upsert([mapToSupabaseReview(newRev)], { onConflict: 'id' });
+    } catch (e) { console.error('Supabase createReview sync error:', e); }
+  }
   return newRev;
 }
 
@@ -343,6 +551,11 @@ export async function updateReview(
   db.reviews[idx] = { ...db.reviews[idx], ...updates };
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('reviews').upsert([mapToSupabaseReview(db.reviews[idx])], { onConflict: 'id' });
+    } catch (e) { console.error('Supabase updateReview sync error:', e); }
+  }
   return db.reviews[idx];
 }
 
@@ -352,12 +565,29 @@ export async function deleteReview(id: string): Promise<boolean> {
   db.reviews = db.reviews.filter((r) => r.id !== id);
   writeLocalDb(db);
   revalidateStorefront();
+  if (isSupabaseServerConfigured && supabaseServer) {
+    try {
+      await supabaseServer.from('reviews').delete().eq('id', id);
+    } catch (e) { console.error('Supabase deleteReview sync error:', e); }
+  }
   return db.reviews.length < before;
 }
 
 /* ==================== HOMEPAGE CONFIG ==================== */
 
 export async function getHomepageConfig(): Promise<HomepageConfig> {
+  await ensureSeedMigration();
+  const remote = await readStoreConfig<HomepageConfig>('homepage');
+  if (remote) {
+    return {
+      ...INITIAL_HOMEPAGE_CONFIG,
+      ...remote,
+      hero: { ...INITIAL_HOMEPAGE_CONFIG.hero, ...(remote.hero || {}) },
+      sections: { ...INITIAL_HOMEPAGE_CONFIG.sections, ...(remote.sections || {}) },
+      finalCta: { ...INITIAL_HOMEPAGE_CONFIG.finalCta, ...(remote.finalCta || {}) },
+      announcement: { ...INITIAL_HOMEPAGE_CONFIG.announcement, ...(remote.announcement || {}) },
+    };
+  }
   const db = readLocalDb();
   return db.homepage;
 }
@@ -369,12 +599,16 @@ export async function updateHomepageConfig(
   db.homepage = config;
   writeLocalDb(db);
   revalidateStorefront();
+  await writeStoreConfig('homepage', config);
   return db.homepage;
 }
 
 /* ==================== STORE SETTINGS ==================== */
 
 export async function getSettings(): Promise<StoreSettings> {
+  await ensureSeedMigration();
+  const remote = await readStoreConfig<StoreSettings>('settings');
+  if (remote) return { ...INITIAL_SETTINGS, ...remote, adminSecretKey: '' };
   const db = readLocalDb();
   return db.settings;
 }
@@ -389,6 +623,7 @@ export async function updateSettings(
   }
   writeLocalDb(db);
   revalidateStorefront();
+  await writeStoreConfig('settings', { ...db.settings, adminSecretKey: '' });
   return db.settings;
 }
 
