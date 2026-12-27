@@ -56,7 +56,7 @@ export default async function AdminDashboardPage() {
           <div className="relative w-12 h-12 rounded-full overflow-hidden bg-black border-2 border-[#BA8E42] shadow-md shrink-0 flex items-center justify-center">
             <Image
               src="/images/varnox-logo.png"
-              alt="VERNOX Logo"
+              alt="VARNOX Logo"
               width={48}
               height={48}
               className="object-cover scale-110"
@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
               Dhaka Atelier Control Center
             </span>
             <h1 className="font-serif text-xl sm:text-2xl font-medium text-[#1C1917] mt-0.5">
-              VERNOX Overview
+              VARNOX Overview
             </h1>
             <p className="text-xs text-[#6B6864] mt-0.5">
               Live status of fragrances, customer WhatsApp leads, and boutique settings.

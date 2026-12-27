@@ -71,7 +71,7 @@ function LoginForm() {
             <div className="w-16 h-16 rounded-full overflow-hidden bg-black border-2 border-[#BA8E42] shadow-xl mb-3 flex items-center justify-center relative">
               <Image
                 src="/images/varnox-logo.png"
-                alt="VERNOX Gold Insignia"
+                alt="VARNOX Gold Insignia"
                 width={64}
                 height={64}
                 className="object-cover scale-110"
@@ -79,7 +79,7 @@ function LoginForm() {
               />
             </div>
             <span className="font-serif text-3xl tracking-[0.25em] text-white group-hover:text-[#BA8E42] transition-colors">
-              VERNOX
+              VARNOX
             </span>
             <p className="text-[10px] tracking-[0.35em] uppercase text-[#BA8E42] font-semibold mt-1">
               Admin Security Lock
@@ -156,7 +156,7 @@ function LoginForm() {
             href="/"
             className="text-xs text-[#FAF7F2]/60 hover:text-[#BA8E42] transition-colors inline-flex items-center gap-1 font-medium"
           >
-            ← Return to VERNOX Storefront
+            ← Return to VARNOX Storefront
           </Link>
         </div>
       </div>

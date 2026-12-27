@@ -21,14 +21,14 @@ export default async function AdminLayout({
   }
 
   const cookieStore = await cookies();
-  const sessionToken = cookieStore.get('vernox_admin_session')?.value;
+  const sessionToken = cookieStore.get('varnox_admin_session')?.value;
   const auth = verifySessionToken(sessionToken);
 
   if (!auth.valid) {
     redirect('/admin/login');
   }
 
-  const userEmail = auth.email || 'owner@vernoxbd.com';
+  const userEmail = auth.email || 'owner@varnox-website-omega.vercel.app';
   const userRole: AdminRole = auth.role || 'Owner';
 
   return (

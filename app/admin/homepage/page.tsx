@@ -284,7 +284,25 @@ export default function AdminHomepageManager() {
 
           <div>
             <label className="block text-xs font-semibold text-[#1C1917] mb-1">
-              Hero Image URL
+              Banner Price / Offer Text (e.g. ৳399)
+            </label>
+            <input
+              type="text"
+              value={config.hero.price || ''}
+              onChange={(e) =>
+                setConfig({
+                  ...config,
+                  hero: { ...config.hero, price: e.target.value },
+                })
+              }
+              placeholder="৳399"
+              className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#1C1917] mb-1">
+              Hero Banner Image / Offer Poster (upload or paste URL)
             </label>
             <div className="flex gap-2">
               <input
@@ -322,10 +340,10 @@ export default function AdminHomepageManager() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {[
               { key: 'categoriesEnabled', label: 'Quick Category Discovery Cards' },
-              { key: 'bestSellersEnabled', label: 'Signature Best Sellers (“Most Loved”)' },
-              { key: 'fragranceDiscoveryEnabled', label: 'Olfactory Scent Family Chips' },
-              { key: 'newArrivalsEnabled', label: 'New Arrivals (“Just In”)' },
-              { key: 'whyVernoxEnabled', label: 'Why Vernox (Trust Pillars)' },
+              { key: 'bestSellersEnabled', label: 'Featured Product Section' },
+              { key: 'fragranceDiscoveryEnabled', label: 'Fragrance Discovery (unused)' },
+              { key: 'newArrivalsEnabled', label: 'New Arrivals (unused)' },
+              { key: 'whyVarnoxEnabled', label: 'Trust Section (4 items below)' },
               { key: 'reviewsEnabled', label: 'Customer Reviews & Social Proof' },
               { key: 'finalCtaEnabled', label: 'Final Conversion CTA Banner' },
             ].map(({ key, label }) => (
@@ -351,6 +369,39 @@ export default function AdminHomepageManager() {
               </label>
             ))}
           </div>
+        </div>
+
+        {/* Trust Pillars Editor */}
+        <div className="bg-white p-5 rounded-2xl border border-[#EFE8E1] space-y-4 shadow-2xs">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#6B7556]">
+            Trust Section Items
+          </div>
+          {(config.whyVarnox || []).map((pillar, i) => (
+            <div key={i} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                value={pillar.title}
+                onChange={(e) => {
+                  const next = [...config.whyVarnox];
+                  next[i] = { ...next[i], title: e.target.value };
+                  setConfig({ ...config, whyVarnox: next });
+                }}
+                placeholder="Title"
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs"
+              />
+              <input
+                type="text"
+                value={pillar.description}
+                onChange={(e) => {
+                  const next = [...config.whyVarnox];
+                  next[i] = { ...next[i], description: e.target.value };
+                  setConfig({ ...config, whyVarnox: next });
+                }}
+                placeholder="Short description"
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs"
+              />
+            </div>
+          ))}
         </div>
 
         {/* Final CTA Customization */}

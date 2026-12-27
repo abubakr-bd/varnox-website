@@ -22,7 +22,7 @@ export default function AdminAccessPage() {
   const [loading, setLoading] = useState(true);
 
   // Key state
-  const [activeKey, setActiveKey] = useState<string>('VERNOX-ADMIN-808328');
+  const [activeKey, setActiveKey] = useState<string>('VARNOX-ADMIN-808328');
   const [newKeyInput, setNewKeyInput] = useState<string>('');
   const [updatingKey, setUpdatingKey] = useState(false);
   const [keySuccess, setKeySuccess] = useState('');
