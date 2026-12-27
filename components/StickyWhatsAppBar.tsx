@@ -46,14 +46,14 @@ export default function StickyWhatsAppBar({
   };
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#E5BCA9]/40 p-3 lg:hidden shadow-lg safe-bottom">
+    <div className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E3D7C3] p-3 lg:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <div className="max-w-md mx-auto flex items-center justify-between gap-3">
         {/* Price & Selected Size */}
         <div className="flex flex-col">
-          <span className="text-[11px] text-[#6B6864] font-medium leading-none">
+          <span className="text-[13px] text-[#6F675C] font-medium leading-none">
             {selectedSize || product.size} • Qty {quantity}
           </span>
-          <span className="text-base font-bold text-[#1C1917] font-sans mt-0.5">
+          <span className="text-lg font-semibold tabular-nums text-[#171412] mt-0.5">
             {formatBDT(product.price * quantity)}
           </span>
         </div>
@@ -62,12 +62,12 @@ export default function StickyWhatsAppBar({
         <button
           type="button"
           onClick={handleOrder}
-          className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-semibold py-3 px-4 rounded-xl shadow-md text-sm transition-all"
+          className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1FBE5B] text-[#0B2E18] font-semibold min-h-12 px-4 rounded-lg text-[15px] transition-colors"
         >
           {clicked ? (
             <>
               <Check className="w-4 h-4" />
-              <span>Connecting WhatsApp...</span>
+              <span>Opening WhatsApp…</span>
             </>
           ) : (
             <>
