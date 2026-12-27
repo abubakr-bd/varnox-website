@@ -41,7 +41,7 @@
       "isFeatured": false,
       "isBestSeller": false,
       "isNew": false,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 6,
       "createdAt": "2026-09-05T10:00:00Z",
       "updatedAt": "2026-09-25T12:00:00Z"
@@ -84,18 +84,18 @@
       "stock": 14,
       "sku": "VNX-GHT-050",
       "badge": "Best Seller",
-      "isFeatured": true,
-      "isBestSeller": true,
+      "isFeatured": false,
+      "isBestSeller": false,
       "isNew": false,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 7,
       "createdAt": "2026-09-12T10:00:00Z",
       "updatedAt": "2026-10-02T12:00:00Z"
     },
     {
       "id": "prod-8",
-      "name": "Vernox Discovery Coffret (Set of 4)",
-      "slug": "vernox-discovery-coffret-4",
+      "name": "VARNOX Discovery Coffret (Set of 4)",
+      "slug": "varnox-discovery-coffret-4",
       "description": "Curious about which fragrance reflects your personality? Experience four 10ml travel sprays of our most loved icons: Saffron Noir, Sylhet Rain, Velvet Rose, and Amber Tobacco in a collector gift box.",
       "shortDescription": "4 x 10ml Travel Sprays • Curated Luxury Discovery Box",
       "price": 2200,
@@ -124,52 +124,44 @@
       "stock": 20,
       "sku": "VNX-BOX-DISC-04",
       "badge": "Perfect Gift",
-      "isFeatured": true,
+      "isFeatured": false,
       "isBestSeller": false,
-      "isNew": true,
-      "isActive": true,
+      "isNew": false,
+      "isActive": false,
       "sortOrder": 8,
       "createdAt": "2026-09-29T10:00:00Z",
       "updatedAt": "2026-10-04T12:00:00Z"
     },
     {
-      "name": "Varnox Winter Combo",
-      "slug": "12",
-      "description": "",
-      "shortDescription": "Winter combo in budget for students , demo version",
-      "price": 499,
-      "compareAtPrice": 799,
+      "name": "VARNOX Discovery Kit",
+      "slug": "varnox-discovery-kit",
+      "description": "The VARNOX Discovery Kit includes four roll-on fragrances: HAWAS FIRE, Stronger With You Intensely, Khamrah, and Afnan 9PM. Each scent comes in a 3.5ml roll-on bottle (4 x 3.5ml, total 14ml), so you can try all four before choosing your signature. Order on WhatsApp and pay cash on delivery across Bangladesh. Message us on WhatsApp if you want details about any scent before ordering.",
+      "shortDescription": "Four roll-on scents in one kit: HAWAS FIRE, Stronger With You Intensely, Khamrah, Afnan 9PM. 4 x 3.5ml (Total 14ml).",
+      "price": 399,
+      "compareAtPrice": null,
       "discount": null,
       "images": [
         "/uploads/vernox-1791232347019-0002z.jpg"
       ],
       "thumbnail": "/uploads/vernox-1791232347019-0002z.jpg",
-      "category": "Unisex Fragrances",
-      "subCategory": "Extrait de Parfum",
+      "category": "Discovery Kit",
+      "subCategory": "Roll-on",
       "gender": "Unisex",
       "fragranceFamily": "Fresh",
-      "topNotes": [
-        "Bergamot",
-        "Saffron"
-      ],
-      "middleNotes": [
-        "Damascus Rose"
-      ],
-      "baseNotes": [
-        "Oud",
-        "Amber"
-      ],
-      "longevity": "8 - 10 Hours",
-      "projection": "Moderate",
-      "size": "4x3ml",
+      "topNotes": [],
+      "middleNotes": [],
+      "baseNotes": [],
+      "longevity": "",
+      "projection": "",
+      "size": "4 × 3.5ml (Total 14ml)",
       "stock": 20,
-      "sku": "VNX-4971",
-      "badge": "",
+      "sku": "VARNOX-DK-399",
+      "badge": "Featured",
       "isFeatured": true,
       "isBestSeller": true,
-      "isNew": true,
+      "isNew": false,
       "isActive": true,
-      "sortOrder": 9,
+      "sortOrder": 1,
       "id": "prod-1791232356971",
       "createdAt": "2026-10-05T20:32:36.971Z",
       "updatedAt": "2026-10-05T20:40:19.968Z"
@@ -177,13 +169,22 @@
   ],
   "categories": [
     {
+      "id": "cat-discovery-kit",
+      "name": "Discovery Kit",
+      "slug": "discovery-kit",
+      "description": "Four roll-on fragrances in one discovery kit.",
+      "image": "/uploads/vernox-1791232347019-0002z.jpg",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
       "id": "cat-unisex",
       "name": "Unisex Fragrances",
       "slug": "unisex",
       "description": "Transcendent signatures crafted for every identity and occasion.",
       "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 1,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": "cat-men",
@@ -192,7 +193,7 @@
       "description": "Charismatic woody, spicy and fresh aromatic profiles.",
       "image": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 2,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": "cat-women",
@@ -201,7 +202,7 @@
       "description": "Luminous florals, velvety gourmands and romantic amber trails.",
       "image": "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 3,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": "cat-attar",
@@ -210,7 +211,7 @@
       "description": "Pure concentrated perfume oils distilled with royal heritage.",
       "image": "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 4,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": "cat-oud",
@@ -219,7 +220,7 @@
       "description": "Deep smoky agarwood and opulent Middle Eastern elixirs.",
       "image": "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 5,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": "cat-giftsets",
@@ -228,135 +229,83 @@
       "description": "Elegantly packaged miniature sets for exploration and gifting.",
       "image": "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?q=80&w=800&auto=format&fit=crop",
       "sortOrder": 6,
-      "isActive": true
+      "isActive": false
     }
   ],
-  "reviews": [
-    {
-      "id": "rev-1",
-      "name": "Tahmid Rahman",
-      "rating": 5,
-      "review": "Ordered Saffron Noir via WhatsApp. Arrived in Dhanmondi within 24 hours. The projection is incredible, stayed on my kurta for two days. True boutique quality without the crazy European brand pricing.",
-      "productName": "Vernox Saffron Noir",
-      "date": "September 28, 2026",
-      "isFeatured": true,
-      "isActive": true
-    },
-    {
-      "id": "rev-2",
-      "name": "Nusrat Jahan",
-      "rating": 5,
-      "review": "Velvet Rose & Bisque smells heavenly! Soft, luxurious, not screechy at all. The WhatsApp ordering was so smooth — they sent real photos of the packaging before shipping.",
-      "productName": "Velvet Rose & Bisque",
-      "date": "September 30, 2026",
-      "isFeatured": true,
-      "isActive": true
-    },
-    {
-      "id": "rev-3",
-      "name": "Kazi Farhan",
-      "rating": 5,
-      "review": "Sylhet Rain is my go-to office scent now. Fresh and subtle white amber dry-down. Very polite WhatsApp customer support who helped me pick the right fragrance for humid weather.",
-      "productName": "Sylhet Rain & White Amber",
-      "date": "October 2, 2026",
-      "isFeatured": true,
-      "isActive": true
-    }
-  ],
+  "reviews": [],
   "homepage": {
     "hero": {
       "enabled": true,
-      "badge": "Artisanal Perfume Boutique • Dhaka",
-      "title": "Find the scent that feels like you.",
-      "subtitle": "Curated luxury fragrances, concentrated attars, and bespoke olfactory journeys crafted for lasting impressions.",
-      "buttonText": "Explore Collection",
-      "buttonLink": "/shop",
-      "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200&auto=format&fit=crop"
+      "badge": "VARNOX Discovery Kit",
+      "title": "Discover 4 Scents. Find Your Signature.",
+      "subtitle": "Four distinctive fragrances. One discovery experience.",
+      "buttonText": "Explore Discovery Kit",
+      "buttonLink": "/product/varnox-discovery-kit",
+      "image": "/uploads/vernox-1791232347019-0002z.jpg",
+      "price": "৳399"
     },
     "sections": {
       "categoriesEnabled": true,
       "bestSellersEnabled": true,
-      "fragranceDiscoveryEnabled": true,
-      "newArrivalsEnabled": true,
-      "whyVernoxEnabled": true,
+      "fragranceDiscoveryEnabled": false,
+      "newArrivalsEnabled": false,
+      "whyVarnoxEnabled": true,
       "reviewsEnabled": true,
       "finalCtaEnabled": true
     },
-    "whyVernox": [
+    "whyVarnox": [
       {
-        "title": "Authentic Fragrances",
-        "description": "Carefully formulated with pure perfume oils and natural absolutes. Never diluted or synthesized cheaply.",
-        "icon": "ShieldCheck"
-      },
-      {
-        "title": "Affordable Luxury",
-        "description": "Extrait de parfum concentrations without the unnecessary international retail markups.",
+        "title": "Carefully Selected Fragrances",
+        "description": "Four scents chosen for everyday wear.",
         "icon": "Sparkles"
       },
       {
+        "title": "4 Scents in One Discovery Kit",
+        "description": "HAWAS FIRE, Stronger With You Intensely, Khamrah, Afnan 9PM.",
+        "icon": "ShieldCheck"
+      },
+      {
         "title": "Easy WhatsApp Ordering",
-        "description": "No complicated carts or accounts. Order directly in 1-tap with our fragrance consultants.",
+        "description": "Message us, confirm your order, done.",
         "icon": "MessageCircle"
       },
       {
-        "title": "Customer First",
-        "description": "Friendly, personalized fragrance advice before and after your purchase with reliable nationwide delivery.",
+        "title": "Delivery Across Bangladesh",
+        "description": "Cash on delivery available nationwide.",
         "icon": "HeartHandshake"
       }
     ],
     "finalCta": {
-      "title": "Found your scent?",
-      "subtitle": "Connect directly with our Dhaka fragrance studio. We will prepare your bottle and answer any note questions on WhatsApp.",
-      "primaryButtonText": "Shop Fragrances",
-      "primaryButtonLink": "/shop",
+      "title": "Try all four scents first.",
+      "subtitle": "Order the VARNOX Discovery Kit on WhatsApp and pay cash on delivery.",
+      "primaryButtonText": "Explore Discovery Kit",
+      "primaryButtonLink": "/product/varnox-discovery-kit",
       "secondaryButtonText": "Chat on WhatsApp"
     },
     "announcement": {
       "enabled": true,
-      "text": "Free Nationwide Delivery across Bangladesh on orders over ৳2,500 | Order directly on WhatsApp"
+      "text": "Delivery across Bangladesh | Order directly on WhatsApp"
     }
   },
   "settings": {
-    "brandName": "VERNOX",
+    "brandName": "VARNOX",
     "tagline": "Affordable luxury fragrance discovery.",
     "logoUrl": "/images/varnox-logo.png",
     "whatsappNumber": "8801777808328",
     "displayWhatsappNumber": "01777-808328",
     "phone": "01777-808328",
     "currencySymbol": "৳",
-    "address": "Banani & Dhanmondi, Dhaka, Bangladesh",
-    "email": "concierge@vernoxbd.com",
+    "address": "",
+    "email": "",
     "facebookUrl": "https://www.facebook.com/Varnoxbd/",
     "instagramUrl": "https://instagram.com/varnoxbd",
     "tiktokUrl": "https://tiktok.com/@varnoxbd",
     "youtubeUrl": "",
     "customSocialLinks": [],
-    "freeShippingThreshold": 2500,
-    "adminSecretKey": "VERNOX-ADMIN-808328"
+    "freeShippingThreshold": 0,
+    "adminSecretKey": ""
   },
-  "leads": [
-    {
-      "productId": "prod-1",
-      "productName": "Vernox Saffron Noir",
-      "price": 2450,
-      "size": "50ml Extrait",
-      "quantity": 1,
-      "source": "product_details_primary",
-      "device": "Mobile",
-      "id": "lead-1791165739429-kx46",
-      "timestamp": "2026-10-05T02:02:19.429Z"
-    },
-    {
-      "productName": "Vernox Saffron Noir",
-      "price": 2450,
-      "size": "50ml Extrait",
-      "quantity": 1,
-      "source": "test_automated",
-      "device": "Mobile",
-      "id": "lead-1791164693203-d40b",
-      "timestamp": "2026-10-05T01:44:53.203Z"
-    }
-  ],
+  "leads": [],
   "admins": [
     {
       "id": "admin-owner",

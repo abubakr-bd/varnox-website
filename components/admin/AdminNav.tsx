@@ -26,7 +26,7 @@ interface AdminNavProps {
 }
 
 export default function AdminNav({
-  userEmail = 'owner@vernoxbd.com',
+  userEmail = 'owner@varnox-website-omega.vercel.app',
   userRole = 'Owner',
 }: AdminNavProps) {
   const pathname = usePathname();
@@ -63,7 +63,7 @@ export default function AdminNav({
             <div className="relative w-9 h-9 rounded-full overflow-hidden bg-black border border-[#BA8E42]/60 shadow-md shrink-0 flex items-center justify-center">
               <Image
                 src="/images/varnox-logo.png"
-                alt="VERNOX Logo"
+                alt="VARNOX Logo"
                 width={36}
                 height={36}
                 className="object-cover scale-110"
@@ -71,7 +71,7 @@ export default function AdminNav({
             </div>
             <div>
               <span className="font-serif text-lg tracking-[0.2em] text-white font-medium">
-                VERNOX
+                VARNOX
               </span>
               <p className="text-[8.5px] uppercase tracking-[0.3em] text-[#BA8E42] font-semibold">
                 Control Center
@@ -150,7 +150,7 @@ export default function AdminNav({
           <div className="relative w-7 h-7 rounded-full overflow-hidden bg-black border border-[#BA8E42]/60 shadow-xs flex items-center justify-center shrink-0">
             <Image
               src="/images/varnox-logo.png"
-              alt="VERNOX Logo"
+              alt="VARNOX Logo"
               width={28}
               height={28}
               className="object-cover scale-110"
@@ -158,7 +158,7 @@ export default function AdminNav({
           </div>
           <div>
             <span className="font-serif text-base tracking-[0.2em] text-white">
-              VERNOX
+              VARNOX
             </span>
             <span className="text-[8px] uppercase tracking-wider text-[#BA8E42] bg-white/10 px-1.5 py-0.2 rounded font-semibold ml-1.5">
               Admin

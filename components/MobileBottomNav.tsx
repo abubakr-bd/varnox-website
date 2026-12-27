@@ -34,7 +34,7 @@ export default function MobileBottomNav({
   const isOffers = pathname === '/shop' && (pathname.includes('badge=sale') || pathname.includes('badge=bestseller'));
 
   const whatsappConsultUrl = buildWhatsAppChatUrl(
-    'Hello Vernox, I would like personalized fragrance recommendations.',
+    'Hello Varnox, I would like personalized fragrance recommendations.',
     whatsappNumber
   );
 

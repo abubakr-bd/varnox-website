@@ -32,7 +32,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({
-  announcementText = 'Free Nationwide Delivery across Bangladesh on orders over ৳2,500 | Order directly on WhatsApp',
+  announcementText = 'Delivery across Bangladesh | Order directly on WhatsApp',
   announcementEnabled = true,
   whatsappNumber = '8801777808328',
   displayWhatsappNumber = '01777-808328',
@@ -115,7 +115,7 @@ export default function Navbar({
                 <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-black border border-[#BA8E42]/50 shadow-md shrink-0 flex items-center justify-center">
                   <Image
                     src={logoUrl || '/images/varnox-logo.png'}
-                    alt="VERNOX Gold Insignia"
+                    alt="VARNOX Gold Insignia"
                     width={40}
                     height={40}
                     priority
@@ -126,7 +126,7 @@ export default function Navbar({
                 <div className="flex flex-col">
                   <div className="flex items-baseline gap-0.5">
                     <span className="font-serif text-xl sm:text-2xl font-medium tracking-[0.22em] text-[#E8D19F] group-hover:text-white transition-colors leading-none">
-                      VERNOX
+                      VARNOX
                     </span>
                     <span className="text-[9px] text-[#CBA258] font-normal tracking-normal -translate-y-1">
                       ™
@@ -193,7 +193,7 @@ export default function Navbar({
 
               {/* Desktop WhatsApp Quick CTA */}
               <a
-                href={buildWhatsAppChatUrl('Hello Vernox, I would like to consult with your fragrance expert.', whatsappNumber)}
+                href={buildWhatsAppChatUrl('Hello Varnox, I would like to consult with your fragrance expert.', whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden lg:inline-flex items-center gap-1.5 bg-[#BA8E42] hover:bg-[#a67c33] text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-xs transition-all active:scale-95 ml-2"
@@ -223,7 +223,7 @@ export default function Navbar({
                 <div className="relative w-8 h-8 rounded-full overflow-hidden bg-black border border-[#BA8E42]/60 shadow-xs flex items-center justify-center">
                   <Image
                     src={logoUrl || '/images/varnox-logo.png'}
-                    alt="VERNOX Logo"
+                    alt="VARNOX Logo"
                     width={32}
                     height={32}
                     className="object-cover scale-110"
@@ -231,7 +231,7 @@ export default function Navbar({
                 </div>
                 <div>
                   <span className="font-serif text-lg tracking-[0.2em] text-[#E8D19F]">
-                    VERNOX
+                    VARNOX
                   </span>
                   <span className="text-[7.5px] tracking-[0.25em] uppercase text-[#D2C5A5] block -mt-0.5">
                     Dhaka Atelier
@@ -301,7 +301,7 @@ export default function Navbar({
             {/* Mobile Footer Drawer with Social Channels */}
             <div className="p-4 border-t border-[#EFE8E1] bg-[#FAF7F2] space-y-3">
               <a
-                href={buildWhatsAppChatUrl('Hello Vernox, I would like to order fragrances from your collection.', whatsappNumber)}
+                href={buildWhatsAppChatUrl('Hello Varnox, I would like to order fragrances from your collection.', whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-2.5 rounded-xl text-xs font-semibold shadow-xs hover:bg-[#20ba59] transition-colors"

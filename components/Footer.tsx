@@ -22,9 +22,9 @@ interface FooterProps {
 export default function Footer({ settings }: FooterProps) {
   const whatsappNum = settings?.whatsappNumber || '8801777808328';
   const displayWhatsapp = settings?.displayWhatsappNumber || DISPLAY_WHATSAPP_NUMBER;
-  const brandName = settings?.brandName || 'VERNOX';
-  const address = settings?.address || 'Banani & Dhanmondi, Dhaka, Bangladesh';
-  const email = settings?.email || 'concierge@vernoxbd.com';
+  const brandName = settings?.brandName || 'VARNOX';
+  const address = settings?.address || '';
+  const email = settings?.email || '';
   const tagline = settings?.tagline || 'Affordable luxury fragrance discovery. An artisanal fragrance atelier delivering carefully curated extrait de parfums and pure concentrated attars across Bangladesh.';
   const facebookUrl = settings?.facebookUrl || 'https://www.facebook.com/Varnoxbd/';
   const instagramUrl = settings?.instagramUrl || 'https://instagram.com/varnoxbd';
@@ -40,8 +40,8 @@ export default function Footer({ settings }: FooterProps) {
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-semibold text-white">Authentic Formulations</h4>
-              <p className="text-[11px] text-[#FAF7F2]/60">Pure oil concentrations</p>
+              <h4 className="text-xs sm:text-sm font-semibold text-white">Carefully Selected Fragrances</h4>
+              <p className="text-[11px] text-[#FAF7F2]/60">Four scents, one discovery kit</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5">
@@ -58,7 +58,7 @@ export default function Footer({ settings }: FooterProps) {
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-semibold text-white">Dhaka & Nationwide</h4>
+              <h4 className="text-xs sm:text-sm font-semibold text-white">Delivery Across Bangladesh</h4>
               <p className="text-[11px] text-[#FAF7F2]/60">Cash on delivery available</p>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Footer({ settings }: FooterProps) {
               <div className="relative w-11 h-11 rounded-full overflow-hidden bg-black border border-[#BA8E42]/60 shadow-md shrink-0 flex items-center justify-center">
                 <Image
                   src={logoUrl || '/images/varnox-logo.png'}
-                  alt="VERNOX Gold Emblem"
+                  alt="VARNOX Gold Emblem"
                   width={44}
                   height={44}
                   className="object-cover scale-110"
@@ -94,7 +94,7 @@ export default function Footer({ settings }: FooterProps) {
                   {brandName}
                 </span>
                 <p className="text-[9px] tracking-[0.35em] uppercase text-[#BA8E42] font-semibold">
-                  Haute Parfumerie Dhaka
+                  Fragrance Discovery
                 </p>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function Footer({ settings }: FooterProps) {
 
             <div className="pt-1">
               <a
-                href={buildWhatsAppChatUrl('Hello Vernox, I would like to consult with your fragrance expert.', whatsappNum)}
+                href={buildWhatsAppChatUrl('Hello VARNOX, I would like to order or ask a question.', whatsappNum)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] text-white text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-[#20ba59] transition-colors shadow-xs"
@@ -194,52 +194,40 @@ export default function Footer({ settings }: FooterProps) {
               Collection
             </h4>
             <ul className="space-y-2 text-xs text-[#FAF7F2]/70">
-              <li><Link href="/shop" className="hover:text-[#BA8E42] transition-colors">All Fragrances</Link></li>
-              <li><Link href="/shop?gender=Men" className="hover:text-[#BA8E42] transition-colors">Men’s Profiles</Link></li>
-              <li><Link href="/shop?gender=Women" className="hover:text-[#BA8E42] transition-colors">Women’s Signatures</Link></li>
-              <li><Link href="/shop?gender=Unisex" className="hover:text-[#BA8E42] transition-colors">Unisex Blends</Link></li>
-              <li><Link href="/shop?category=Attar" className="hover:text-[#BA8E42] transition-colors">Artisanal Attar</Link></li>
-              <li><Link href="/shop?badge=bestseller" className="hover:text-[#BA8E42] transition-colors">Best Sellers</Link></li>
+              <li><Link href="/shop" className="hover:text-[#BA8E42] transition-colors">All Products</Link></li>
+                                                                      <li><Link href="/product/varnox-discovery-kit" className="hover:text-[#BA8E42] transition-colors">Discovery Kit</Link></li>
             </ul>
           </div>
 
-          {/* Olfactory Discovery */}
+          {/* Ordering */}
           <div className="space-y-3">
             <h4 className="font-serif text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FBEAD6]">
-              By Scent Family
+              How to Order
             </h4>
             <ul className="space-y-2 text-xs text-[#FAF7F2]/70">
-              <li><Link href="/shop?family=Sweet" className="hover:text-[#BA8E42] transition-colors">Sweet & Gourmand</Link></li>
-              <li><Link href="/shop?family=Oud" className="hover:text-[#BA8E42] transition-colors">Wild Agarwood & Oud</Link></li>
-              <li><Link href="/shop?family=Woody" className="hover:text-[#BA8E42] transition-colors">Woody & Amber</Link></li>
-              <li><Link href="/shop?family=Fresh" className="hover:text-[#BA8E42] transition-colors">Fresh & Aquatic</Link></li>
-              <li><Link href="/shop?family=Floral" className="hover:text-[#BA8E42] transition-colors">Floral & Rose</Link></li>
-              <li><Link href="/shop?family=Citrus" className="hover:text-[#BA8E42] transition-colors">Sunlit Citrus</Link></li>
+              <li>1. Choose your product</li>
+              <li>2. Order directly on WhatsApp</li>
+              <li>3. We confirm your order</li>
+              <li>4. Pay cash on delivery</li>
             </ul>
           </div>
 
           {/* Contact & Ordering */}
           <div className="space-y-3">
             <h4 className="font-serif text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FBEAD6]">
-              Atelier & Contact
+              Contact & Delivery
             </h4>
             <ul className="space-y-2.5 text-xs text-[#FAF7F2]/75">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#BA8E42] shrink-0 mt-0.5" />
-                <span>{address}</span>
-              </li>
+              {address && (<li className="flex items-start gap-2"><MapPin className="w-3.5 h-3.5 text-[#BA8E42] shrink-0 mt-0.5" /><span>{address}</span></li>)}
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                 <a href={`tel:+${whatsappNum}`} className="hover:text-[#25D366]">
                   {displayWhatsapp}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#E5BCA9] shrink-0" />
-                <span>{email}</span>
-              </li>
+              {email && (<li className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-[#E5BCA9] shrink-0" /><span>{email}</span></li>)}
               <li className="pt-2 text-[11px] text-[#FAF7F2]/50">
-                Delivery: 24h within Dhaka, 48-72h nationwide via COD.
+                Delivery across Bangladesh. Cash on delivery available. Order directly on WhatsApp.
               </li>
             </ul>
           </div>
