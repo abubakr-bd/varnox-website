@@ -11,6 +11,7 @@ import {
   getProductBySlug,
   getProducts,
   getReviews,
+  getCategories,
   getSettings,
 } from '@/lib/data/store';
 
@@ -57,11 +58,15 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
-  const [allProducts, reviews, settings] = await Promise.all([
+  const [allProducts, reviews, categories, settings] = await Promise.all([
     getProducts(false),
     getReviews(false),
+    getCategories(false),
     getSettings(),
   ]);
+  const navCategories = categories
+    .filter((cat) => allProducts.some((p) => p.category.toLowerCase() === cat.name.toLowerCase()))
+    .map((c) => ({ name: c.name, slug: c.slug }));
 
   // Related products in the same fragrance family or category
   const relatedProducts = allProducts
@@ -112,6 +117,7 @@ export default async function ProductDetailPage({ params }: Props) {
         facebookUrl={settings.facebookUrl}
         instagramUrl={settings.instagramUrl}
         logoUrl={settings.logoUrl}
+        categories={navCategories}
       />
 
 
@@ -126,6 +132,13 @@ export default async function ProductDetailPage({ params }: Props) {
             <ChevronRight className="w-3 h-3 shrink-0" />
             <Link href="/shop" className="hover:text-[#171412] transition-colors shrink-0">
               Shop
+            </Link>
+            <ChevronRight className="w-3 h-3 shrink-0" />
+            <Link
+              href={`/shop?category=${encodeURIComponent(product.category)}`}
+              className="hover:text-[#171412] transition-colors shrink-0"
+            >
+              {product.category}
             </Link>
             <ChevronRight className="w-3 h-3 shrink-0" />
             <span className="text-[#171412] font-medium truncate shrink-0 max-w-[200px]">
@@ -228,7 +241,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </main>
 
-      <Footer settings={settings} />
+      <Footer settings={settings} categories={navCategories} />
     </div>
   );
 }

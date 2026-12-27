@@ -17,7 +17,13 @@ export default function AdminHomepageManager() {
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.homepage) {
-          setConfig(data.homepage);
+          setConfig({
+            ...data.homepage,
+            offer: data.homepage.offer || {
+              enabled: true, title: '', text: '', image: '',
+              buttonText: 'Shop now', buttonLink: '/shop', price: '',
+            },
+          });
         }
       })
       .catch((err) => console.error(err))
@@ -50,7 +56,7 @@ export default function AdminHomepageManager() {
     }
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, target: 'hero' | 'offer' = 'hero') => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -66,10 +72,9 @@ export default function AdminHomepageManager() {
       if (data.success && data.url) {
         setConfig((prev) => {
           if (!prev) return null;
-          return {
-            ...prev,
-            hero: { ...prev.hero, image: data.url },
-          };
+          return target === 'offer'
+            ? { ...prev, offer: { ...(prev.offer as any), image: data.url } }
+            : { ...prev, hero: { ...prev.hero, image: data.url } };
         });
       }
     } catch (err) {
@@ -322,10 +327,74 @@ export default function AdminHomepageManager() {
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={handleImageUpload}
+                  onChange={(e) => handleImageUpload(e, 'hero')}
                   className="hidden"
                 />
               </label>
+            </div>
+          </div>
+        </div>
+
+        
+        {/* Offer Poster Editor */}
+        <div className="bg-white p-5 rounded-2xl border border-[#EFE8E1] space-y-4 shadow-2xs">
+          <div className="flex items-center justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#6B7556]">
+              Offer Poster Banner
+            </div>
+            <label className="flex items-center gap-2 text-xs font-medium">
+              Show
+              <input
+                type="checkbox"
+                checked={!!config.offer?.enabled}
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), enabled: e.target.checked } })}
+                className="w-4 h-4 accent-[#C87D87]"
+              />
+            </label>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Offer Title</label>
+              <input type="text" value={config.offer?.title || ''}
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), title: e.target.value } })}
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Price Label</label>
+              <input type="text" value={config.offer?.price || ''} placeholder="৳399"
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), price: e.target.value } })}
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Offer Text</label>
+              <input type="text" value={config.offer?.text || ''}
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), text: e.target.value } })}
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Button Text</label>
+              <input type="text" value={config.offer?.buttonText || ''}
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), buttonText: e.target.value } })}
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Button Link</label>
+              <input type="text" value={config.offer?.buttonLink || ''} placeholder="/shop"
+                onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), buttonLink: e.target.value } })}
+                className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Offer Poster Image (upload or paste URL)</label>
+              <div className="flex gap-2">
+                <input type="text" value={config.offer?.image || ''}
+                  onChange={(e) => setConfig({ ...config, offer: { ...(config.offer as any), image: e.target.value } })}
+                  className="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/50 rounded-lg text-xs" />
+                <label className="cursor-pointer px-4 py-2 bg-[#FAF7F2] border border-[#E5BCA9]/60 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingImage ? '...' : 'Upload'}</span>
+                  <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'offer')} className="hidden" />
+                </label>
+              </div>
             </div>
           </div>
         </div>
@@ -339,7 +408,7 @@ export default function AdminHomepageManager() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {[
-              { key: 'categoriesEnabled', label: 'Quick Category Discovery Cards' },
+              { key: 'categoriesEnabled', label: 'Shop by Category Section' },
               { key: 'bestSellersEnabled', label: 'Featured Product Section' },
               { key: 'fragranceDiscoveryEnabled', label: 'Fragrance Discovery (unused)' },
               { key: 'newArrivalsEnabled', label: 'New Arrivals (unused)' },

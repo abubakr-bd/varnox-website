@@ -7,9 +7,10 @@ import { DISPLAY_WHATSAPP_NUMBER, buildWhatsAppChatUrl } from '@/lib/whatsapp';
 
 interface FooterProps {
   settings?: StoreSettings;
+  categories?: { name: string; slug: string }[];
 }
 
-export default function Footer({ settings }: FooterProps) {
+export default function Footer({ settings, categories = [] }: FooterProps) {
   const whatsappNum = settings?.whatsappNumber || '8801777808328';
   const displayWhatsapp =
     settings?.displayWhatsappNumber || DISPLAY_WHATSAPP_NUMBER;
@@ -38,8 +39,8 @@ export default function Footer({ settings }: FooterProps) {
               </span>
             </div>
             <p className="mt-4 text-sm text-white/60 leading-relaxed max-w-xs">
-              Perfume discovery kits, delivered across Bangladesh. Order on
-              WhatsApp, pay cash on delivery.
+              Perfumes delivered across Bangladesh. Order on WhatsApp, pay cash
+              on delivery.
             </p>
             {(facebookUrl || instagramUrl) && (
               <p className="mt-4 flex gap-4 text-sm">
@@ -80,14 +81,16 @@ export default function Footer({ settings }: FooterProps) {
                   All products
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/product/varnox-discovery-kit"
-                  className="inline-block py-1.5 text-white/85 hover:text-white"
-                >
-                  Discovery Kit — ৳399
-                </Link>
-              </li>
+              {categories.map((cat) => (
+                <li key={cat.slug}>
+                  <Link
+                    href={`/shop?category=${encodeURIComponent(cat.name)}`}
+                    className="inline-block py-1.5 text-white/85 hover:text-white"
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href="/#how-to-order"
@@ -103,7 +106,7 @@ export default function Footer({ settings }: FooterProps) {
             <h3 className="text-sm font-semibold text-white/50">Order</h3>
             <a
               href={buildWhatsAppChatUrl(
-                'Hello VARNOX, I want to order the Discovery Kit (৳399).',
+                'Hello VARNOX, I want to place an order.',
                 whatsappNum
               )}
               target="_blank"
