@@ -1,309 +1,273 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  Sparkles,
-  ShieldCheck,
-  MessageCircle,
-  HeartHandshake,
-  Star,
-  ChevronRight,
-  ArrowRight,
-} from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ProductCard from '@/components/ProductCard';
-import ScrollToTop from '@/components/ScrollToTop';
 import {
   getProducts,
-  getCategories,
   getReviews,
   getHomepageConfig,
   getSettings,
 } from '@/lib/data/store';
-import { buildWhatsAppChatUrl } from '@/lib/whatsapp';
+import { buildWhatsAppOrderUrl, formatBDT } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const TRUST_ICONS: Record<string, React.ReactNode> = {
-  Sparkles: <Sparkles className="w-6 h-6 text-[#BA8E42] mb-1.5" />,
-  ShieldCheck: <ShieldCheck className="w-6 h-6 text-[#BA8E42] mb-1.5" />,
-  MessageCircle: <MessageCircle className="w-6 h-6 text-[#25D366] mb-1.5 fill-[#25D366]" />,
-  HeartHandshake: <HeartHandshake className="w-6 h-6 text-[#BA8E42] mb-1.5" />,
-};
+// The four scents in the kit. Names only — no invented notes.
+const SCENTS = [
+  'HAWAS FIRE',
+  'Stronger With You Intensely',
+  'Khamrah',
+  'Afnan 9PM',
+];
+
+const ORDER_STEPS = [
+  {
+    title: 'Message us on WhatsApp',
+    text: 'Tap any Order button. The message is already written for you.',
+  },
+  {
+    title: 'Confirm your details',
+    text: 'Send your name, address and phone number. We confirm the order.',
+  },
+  {
+    title: 'Pay when it arrives',
+    text: 'Cash on delivery, anywhere in Bangladesh.',
+  },
+];
 
 export default async function HomePage() {
-  const [products, categories, reviews, homepage, settings] = await Promise.all([
+  const [products, reviews, homepage, settings] = await Promise.all([
     getProducts(false),
-    getCategories(false),
     getReviews(false),
     getHomepageConfig(),
     getSettings(),
   ]);
 
-  const featuredProducts = products.filter((p) => p.isFeatured || p.isBestSeller);
-  const shownProducts = featuredProducts.length > 0 ? featuredProducts : products;
+  const kit =
+    products.find((p) => p.slug === 'varnox-discovery-kit') || products[0];
   const activeReviews = reviews.filter((r) => r.isActive);
   const hero = homepage.hero;
+  const priceLabel = hero?.price || (kit ? formatBDT(kit.price) : '৳399');
+  const orderUrl = kit
+    ? buildWhatsAppOrderUrl({
+        productName: kit.name,
+        price: kit.price,
+        size: kit.size,
+        quantity: 1,
+        sku: kit.sku,
+        whatsappNumber: settings.whatsappNumber,
+      })
+    : `https://wa.me/${settings.whatsappNumber}`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F6F5F2]">
+    <div className="flex flex-col min-h-screen bg-[#FAF6EF] text-[#171412]">
       <Navbar
         announcementText={homepage.announcement?.text}
         announcementEnabled={homepage.announcement?.enabled}
         whatsappNumber={settings.whatsappNumber}
         displayWhatsappNumber={settings.displayWhatsappNumber}
-        facebookUrl={settings.facebookUrl}
-        instagramUrl={settings.instagramUrl}
         logoUrl={settings.logoUrl}
       />
 
-      <main className="flex-1 space-y-5 sm:space-y-8 pt-3 sm:pt-5 pb-12">
-        {/* HERO: VARNOX Discovery Kit (editable in Admin > Homepage) */}
+      <main className="flex-1">
+        {/* HERO — one product, one price, one next step.
+            Title, subtitle, price and image are editable in Admin > Homepage. */}
         {hero?.enabled && (
-          <section className="px-3 sm:px-4">
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#141210] text-white shadow-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2">
-                <div className="flex flex-col justify-center gap-3 p-6 sm:p-10 order-2 sm:order-1 min-w-0">
-                  {hero.badge && (
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#BA8E42]">
-                      {hero.badge}
-                    </span>
-                  )}
-                  <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight break-words">
-                    {hero.title}
-                  </h1>
-                  <p className="text-sm sm:text-base text-white/70 leading-relaxed">
-                    {hero.subtitle}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 mt-2">
-                    <Link
-                      href={hero.buttonLink || '/shop'}
-                      className="inline-flex items-center justify-center gap-2 bg-[#BA8E42] hover:bg-[#a67c33] text-white px-6 py-3 rounded-xl text-sm font-semibold transition-colors"
-                    >
-                      <span>{hero.buttonText || 'Explore Discovery Kit'}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    {hero.price && (
-                      <span className="text-xl sm:text-2xl font-bold text-[#E8D19F]">
-                        {hero.price}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-white/50">
-                    4 × 3.5ml roll-on bottles (Total 14ml) • Cash on delivery across Bangladesh
-                  </p>
-                </div>
-                <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-[360px] order-1 sm:order-2">
-                  <Image
-                    src={hero.image}
-                    alt={hero.badge || 'VARNOX Discovery Kit'}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* FEATURED PRODUCT */}
-        {homepage.sections?.bestSellersEnabled && shownProducts.length > 0 && (
-          <section className="px-3 sm:px-4">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#BA8E42]">
-                  Featured Product
-                </span>
-                <h2 className="font-serif text-lg sm:text-2xl font-medium text-[#1C1917] mt-0.5">
-                  Start with the Discovery Kit
-                </h2>
-              </div>
-              <Link
-                href="/shop"
-                className="text-xs font-semibold text-[#BA8E42] hover:underline flex items-center gap-0.5 shrink-0"
-              >
-                <span>View more</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-md sm:max-w-none">
-              {shownProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  whatsappNumber={settings.whatsappNumber}
-                  source="homepage_featured"
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* CATEGORIES */}
-        {homepage.sections?.categoriesEnabled && categories.length > 0 && (
-          <section className="px-3 sm:px-4 pt-2">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-gray-100 shadow-2xs">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#BA8E42]">
-                    Explore Catalog
-                  </span>
-                  <h2 className="font-serif text-lg sm:text-2xl font-medium text-[#1C1917] mt-0.5">
-                    Shop by Category
-                  </h2>
-                </div>
-                <Link
-                  href="/shop"
-                  className="text-xs font-semibold text-[#BA8E42] hover:underline flex items-center gap-0.5 shrink-0"
-                >
-                  <span>All Categories</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/shop?category=${encodeURIComponent(cat.slug || cat.name)}`}
-                    className="group flex flex-col items-center text-center p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8E1] hover:border-[#BA8E42] transition-all"
-                  >
-                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-white shadow-2xs mb-2 shrink-0">
-                      <Image
-                        src={cat.image || 'https://placehold.co/100'}
-                        alt={cat.name}
-                        fill
-                        className="object-cover group-hover:scale-110 transition-transform"
-                        sizes="64px"
-                      />
-                    </div>
-                    <span className="text-[11px] sm:text-xs font-semibold text-[#1C1917] leading-tight break-words group-hover:text-[#BA8E42]">
-                      {cat.name}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* TRUST (editable in Admin > Homepage) */}
-        {homepage.sections?.whyVarnoxEnabled && homepage.whyVarnox?.length > 0 && (
-          <section className="px-3 sm:px-4">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-              {homepage.whyVarnox.map((pillar, i) => (
-                <div
-                  key={i}
-                  className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-100 text-center flex flex-col items-center min-w-0"
-                >
-                  {TRUST_ICONS[pillar.icon] || TRUST_ICONS.Sparkles}
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1C1917] leading-snug break-words">
-                    {pillar.title}
-                  </h4>
-                  <p className="text-[10px] sm:text-[11px] text-gray-500 mt-0.5 leading-snug break-words">
-                    {pillar.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* REVIEWS: only real reviews added in admin; honest empty state otherwise */}
-        {homepage.sections?.reviewsEnabled && (
-          <section className="px-3 sm:px-4">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-gray-100 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#BA8E42]">
-                Customer Reviews
-              </span>
-              <h3 className="font-serif text-lg sm:text-2xl font-medium text-[#1C1917]">
-                What customers say
-              </h3>
-              {activeReviews.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                  {activeReviews.slice(0, 3).map((rev) => (
-                    <div
-                      key={rev.id}
-                      className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8E1] text-xs flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center gap-1 text-[#BA8E42] mb-1.5">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-3 h-3 ${
-                                i < rev.rating
-                                  ? 'fill-[#BA8E42] text-[#BA8E42]'
-                                  : 'text-gray-300'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <p className="text-[#1C1917] italic text-[11px] sm:text-xs leading-relaxed">
-                          “{rev.review}”
-                        </p>
-                      </div>
-                      <div className="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-2 text-[10px] text-gray-600">
-                        <span className="font-semibold text-[#1C1917]">{rev.name}</span>
-                        <span className="text-right">{rev.productName}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs sm:text-sm text-gray-500 mt-2">
-                  Customer reviews coming soon. Ordered from us? Share your experience on
-                  WhatsApp and we will feature it here with your permission.
+          <section className="bg-[#171412] text-white">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2">
+              <div className="flex flex-col justify-center px-5 py-10 sm:px-8 md:py-16 order-2 md:order-1 min-w-0">
+                <h1 className="font-serif text-4xl sm:text-5xl font-medium leading-[1.1] break-words">
+                  {hero.title}
+                </h1>
+                <p className="mt-4 text-base sm:text-lg text-white/70 leading-relaxed max-w-md">
+                  {hero.subtitle}
                 </p>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-3xl font-semibold text-[#D9B96A] tabular-nums">
+                    {priceLabel}
+                  </span>
+                  <span className="text-sm text-white/60">
+                    4 × 3.5ml roll-on bottles, 14ml total
+                  </span>
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={orderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 text-base font-semibold text-[#0B2E18] transition-colors hover:bg-[#1FBE5B]"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    Order on WhatsApp
+                  </a>
+                  <a
+                    href="#inside"
+                    className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-6 text-base font-medium text-white transition-colors hover:border-white/60"
+                  >
+                    See what&apos;s inside
+                  </a>
+                </div>
+                <p className="mt-5 text-sm text-white/55">
+                  Cash on delivery. Delivery across Bangladesh.
+                </p>
+              </div>
+              <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[520px] order-1 md:order-2">
+                <Image
+                  src={hero.image}
+                  alt="VARNOX Discovery Kit — four roll-on bottles"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* WHAT'S INSIDE */}
+        <section id="inside" className="scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium">
+              What&apos;s inside the kit
+            </h2>
+            <p className="mt-3 text-base text-[#6F675C] max-w-xl leading-relaxed">
+              Four roll-on bottles, 3.5ml each. Try all four on your skin,
+              then order the one you like in a bigger size.
+            </p>
+            <ul className="mt-8 border-t border-[#E3D7C3]">
+              {SCENTS.map((name) => (
+                <li
+                  key={name}
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#E3D7C3] py-4"
+                >
+                  <span className="font-serif text-xl sm:text-2xl">{name}</span>
+                  <span className="text-sm text-[#6F675C]">3.5ml roll-on</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-[#6F675C]">
+              Total 14ml. Want to know more about a scent before ordering?
+              Ask us on WhatsApp.
+            </p>
+          </div>
+        </section>
+
+        {/* PRICE + ORDER */}
+        <section className="bg-white border-y border-[#E3D7C3]">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium">
+                {homepage.finalCta?.title || 'Try all four scents first'}
+              </h2>
+              <p className="mt-3 text-base text-[#6F675C] leading-relaxed max-w-md">
+                {homepage.finalCta?.subtitle ||
+                  'One kit, four scents. No need to guess which perfume suits you.'}
+              </p>
+            </div>
+            <div className="md:justify-self-end w-full max-w-sm">
+              <p className="flex items-baseline justify-between border-b border-[#E3D7C3] pb-3">
+                <span className="text-base">VARNOX Discovery Kit</span>
+                <span className="text-2xl font-semibold tabular-nums">
+                  {priceLabel}
+                </span>
+              </p>
+              <p className="flex items-baseline justify-between border-b border-[#E3D7C3] py-3 text-sm text-[#6F675C]">
+                <span>Size</span>
+                <span>4 × 3.5ml roll-on</span>
+              </p>
+              <p className="flex items-baseline justify-between border-b border-[#E3D7C3] py-3 text-sm text-[#6F675C]">
+                <span>Payment</span>
+                <span>Cash on delivery</span>
+              </p>
+              <a
+                href={orderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 text-base font-semibold text-[#0B2E18] transition-colors hover:bg-[#1FBE5B]"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Order on WhatsApp
+              </a>
+              {kit && (
+                <Link
+                  href={`/product/${kit.slug}`}
+                  className="mt-3 flex min-h-11 w-full items-center justify-center text-sm font-medium text-[#171412] underline decoration-[#BA8E42] decoration-2 underline-offset-4 hover:text-[#9E7730]"
+                >
+                  View product details
+                </Link>
               )}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
-        {/* FINAL CTA */}
-        {homepage.sections?.finalCtaEnabled && (
-          <section className="px-3 sm:px-4 pt-2">
-            <div className="bg-[#141210] rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center text-white">
-              <span className="font-serif text-xs font-semibold uppercase tracking-[0.25em] text-[#BA8E42]">
-                VARNOX Discovery Kit
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium mt-1 break-words">
-                {homepage.finalCta?.title || 'Try all four scents first.'}
-              </h2>
-              <p className="text-xs sm:text-sm text-white/70 mt-2 max-w-md mx-auto">
-                {homepage.finalCta?.subtitle ||
-                  'Order the VARNOX Discovery Kit on WhatsApp and pay cash on delivery.'}
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
-                <Link
-                  href={homepage.finalCta?.primaryButtonLink || '/shop'}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#BA8E42] hover:bg-[#a67c33] text-white px-7 py-3 rounded-xl text-xs font-semibold transition-all"
-                >
-                  <span>{homepage.finalCta?.primaryButtonText || 'Explore Discovery Kit'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <a
-                  href={buildWhatsAppChatUrl(
-                    'Hello VARNOX, I would like to order or ask a question.',
-                    settings.whatsappNumber
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>{homepage.finalCta?.secondaryButtonText || 'Chat on WhatsApp'}</span>
-                </a>
+        {/* HOW TO ORDER */}
+        <section id="how-to-order" className="scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium">
+              How to order
+            </h2>
+            <ol className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+              {ORDER_STEPS.map((step, i) => (
+                <li key={step.title} className="border-t-2 border-[#BA8E42] pt-4">
+                  <p className="text-sm font-semibold text-[#9E7730]">
+                    Step {i + 1}
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-1.5 text-sm text-[#6F675C] leading-relaxed">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* TRUST — plain list, editable in Admin > Homepage */}
+        {homepage.sections?.whyVarnoxEnabled &&
+          homepage.whyVarnox?.length > 0 && (
+            <section className="bg-[#171412] text-white">
+              <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+                  {homepage.whyVarnox.map((item) => (
+                    <li key={item.title}>
+                      <h3 className="text-base font-semibold">{item.title}</h3>
+                      <p className="mt-1 text-sm text-white/60 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            </section>
+          )}
+
+        {/* REVIEWS — only when real reviews exist in admin */}
+        {homepage.sections?.reviewsEnabled && activeReviews.length > 0 && (
+          <section>
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium">
+                What customers say
+              </h2>
+              <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                {activeReviews.slice(0, 3).map((rev) => (
+                  <li key={rev.id} className="border-t border-[#E3D7C3] pt-4">
+                    <p className="text-base leading-relaxed">“{rev.review}”</p>
+                    <p className="mt-3 text-sm text-[#6F675C]">
+                      {rev.name}
+                      {rev.productName ? ` · ${rev.productName}` : ''}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}
       </main>
 
-      <ScrollToTop />
       <Footer settings={settings} />
     </div>
   );
